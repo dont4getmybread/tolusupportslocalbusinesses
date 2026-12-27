@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /store.html
+Sitemap: https://tolusupportslocalbusinesses.vercel.app/sitemap.xml
