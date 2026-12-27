@@ -1,6 +1,12 @@
 'use strict';
 (function () {
   document.querySelectorAll('[data-year]').forEach(function (node) { node.textContent = String(new Date().getFullYear()); });
+  // Let links from the Services page preselect the appropriate audit category.
+  try {
+    var requested = new URLSearchParams(window.location.search).get('service');
+    var select = document.getElementById('audit-service');
+    if (select && requested && Array.prototype.some.call(select.options, function (option) { return option.value === requested; })) select.value = requested;
+  } catch (error) {}
   function makeMessage(form, title) {
     var lines = [title, ''];
     new FormData(form).forEach(function (value, key) {
