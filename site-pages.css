@@ -21,3 +21,54 @@
 .contact-icon:hover,.contact-icon:focus-visible{background:#ffffff24;border-color:#ffffff60}
 .contact-social-status{position:absolute;right:0;top:calc(100% + 4px);width:210px;max-width:75vw;padding:9px 11px;background:#0a0a0a;border:1px solid #ffffff40;border-radius:8px;color:#fff;font:12px/1.5 Inter,Arial,sans-serif;box-shadow:0 10px 25px #0009}
 .contact-social-status:empty{display:none}
+
+/* Meta Muse screenshot reference — scoped navigation and footer typography only. */
+.home-finish .site-header .site-nav a,
+.page-header .page-nav a {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+.home-finish .site-header .site-nav .glass-button,
+.page-header .page-nav .page-btn {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.home-finish .site-footer .footer-column h2 {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: #929292;
+}
+.home-finish .site-footer .footer-link {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.6;
+}
+.home-finish .site-footer .footer-copyright,
+.page-footer p {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.page-footer .page-footer-links a {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+@media (max-width:760px) {
+  .home-finish .site-header .site-nav a,
+  .page-header .page-nav a { font-size: 12px; }
+  .home-finish .site-header .site-nav .glass-button,
+  .page-header .page-nav .page-btn { font-size: 12px; }
+  .home-finish .site-footer .footer-link { font-size: 14px; }
+  .home-finish .site-footer .footer-column h2 { font-size: 12px; }
+}
