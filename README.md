@@ -24,9 +24,17 @@ The October design work and the newer full-layout branch were consolidated into 
 - Background drift: **3.6 seconds**, continuous
 - SVG ripple: **2.4 seconds**
 - Loading icon size: **88.3872px desktop**, **76.3344px mobile**
-- Loading ring centred at 145% of the logo container, with a brighter stroke
-- Opening animation has the existing click-to-pause behavior: the ring disappears while paused
-- Frameless horizontal auto-cycling cards
+- Opening logo kept at the approved size; the circular ring has been replaced with a slim white progress bar below the icon
+- Opening animation retains click-to-pause behavior: the progress bar disappears while paused and resumes on the next click
+- Frameless horizontal carousel runs continuously; hovering or focusing cards no longer pauses it, and no card displays numeric counters
+
+## Latest feedback implemented
+
+- The source is the user-provided `First things first.docx` and its eight linked service tabs in the TSLB Google Doc.
+- Wordmark replaced with the supplied futuristic TSLB reference, traced as `assets/tslb-wordmark-reference.svg` in white for dark backgrounds.
+- Typography uses natural case, legible sizes and normal spacing; avoid tiny uppercase tracked labels or generic AI-styled formatting in future changes.
+- All eight service descriptions have been shortened from their respective source tabs, including Local Customer Acquisition and bespoke Booking & Customer Management Systems.
+- The user is handling the custom domain separately; do not alter registrar/email DNS without explicit request.
 
 ## Enquiry flow — important operational limitation
 
