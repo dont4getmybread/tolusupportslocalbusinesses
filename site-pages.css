@@ -17,7 +17,7 @@
 .contact-popover{position:absolute;top:100%;right:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px;background:#0a0a0a;border:1px solid rgba(255,255,255,.35);border-radius:12px;box-shadow:0 18px 40px #0009;visibility:hidden;opacity:0;transform:translateY(-5px);transition:opacity .16s,transform .16s,visibility .16s}
 .contact-nav:hover .contact-popover,.contact-nav:focus-within .contact-popover{visibility:visible;opacity:1;transform:none}
 .contact-icon{height:39px;width:39px;display:grid;place-items:center;flex:none;color:#fff;background:transparent;border:0;border-radius:8px;cursor:pointer}
-.contact-icon svg{display:block;width:21px;height:21px;flex:none;fill:currentColor;stroke:none}
+.contact-icon svg{display:block;width:17px;height:17px;flex:none;fill:currentColor;stroke:none}
 .contact-icon:hover,.contact-icon:focus-visible{background:#ffffff18}
 .contact-social-status{position:absolute;right:0;top:calc(100% + 4px);width:210px;max-width:75vw;padding:9px 11px;background:#0a0a0a;border:1px solid #ffffff40;border-radius:8px;color:#fff;font:12px/1.5 Inter,Arial,sans-serif;box-shadow:0 10px 25px #0009}
 .contact-social-status:empty{display:none}
@@ -27,5 +27,5 @@
 .home-finish .site-footer .footer-socials{display:flex;flex-wrap:wrap;gap:8px;max-width:132px}
 .home-finish .site-footer .footer-socials .footer-social{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:#fff;transition:background .2s,opacity .2s}
 .home-finish .site-footer .footer-socials .footer-social:hover{background:#ffffff18;text-decoration:none}
-.home-finish .site-footer .footer-socials .footer-social svg{display:block;width:21px;height:21px;fill:currentColor;stroke:none}
-.site-nav .nav-arrow,.page-nav .nav-arrow{display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.home-finish .site-footer .footer-socials .footer-social svg{display:block;width:16px;height:16px;fill:currentColor;stroke:none}
+.site-nav .nav-arrow,.page-nav .nav-arrow{display:block;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
