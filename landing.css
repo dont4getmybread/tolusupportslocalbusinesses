@@ -161,7 +161,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 
 /* The illustrated hero ends after its closing paragraph. */
 .home-finish .hero-layout{padding-bottom:48px}
-.home-finish .after-hero{position:relative;background:#0a0a0a}
+.home-finish .after-hero{position:relative;background:transparent}
 .home-finish .after-hero__inner{max-width:1200px;margin:0 auto;padding:0 32px 104px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:104px}
 .home-finish .after-hero__inner>.hero-content{grid-column:2}
 @media(max-width:1000px){.home-finish .after-hero__inner{grid-template-columns:320px minmax(0,1fr);gap:56px}}
