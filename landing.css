@@ -143,3 +143,6 @@
 @media(max-width:1000px){.tslb-service-showcase__footer{flex-wrap:wrap}}
 @media(max-width:760px){.tslb-service-showcase__visual{border-radius:8px}.tslb-service-showcase__caption{top:10px;left:10px;max-width:calc(100% - 20px);padding:6px 8px;font-size:11px}.tslb-service-showcase__pause{right:9px;bottom:9px;width:29px;height:29px}.tslb-service-showcase__footer{display:block;margin-top:10px}.tslb-service-showcase__tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;width:100%}.tslb-service-showcase__tab{width:100%;height:36px}.tslb-service-showcase__tab svg{width:17px;height:17px}.tslb-service-showcase__cta{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.tslb-service-showcase__image,.tslb-service-showcase__tab,.tslb-service-showcase__cta{transition:none}}
+
+/* Straight edges throughout the site interface. */
+*, *::before, *::after { border-radius: 0 !important; }
