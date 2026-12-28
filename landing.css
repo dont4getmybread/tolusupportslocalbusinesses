@@ -166,3 +166,14 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .after-hero__inner>.hero-content{grid-column:2}
 @media(max-width:1000px){.home-finish .after-hero__inner{grid-template-columns:320px minmax(0,1fr);gap:56px}}
 @media(max-width:760px){.home-finish .after-hero__inner{grid-template-columns:1fr;gap:35px;padding:0 24px 72px}.home-finish .after-hero__inner>.hero-content{grid-column:1}}
+
+/* Keep the complete desktop hero inside the opening viewport. */
+@media(min-width:1001px){
+  .home-finish{--home-header-height:clamp(64px,10svh,88px)}
+  .home-finish .site-header{height:var(--home-header-height);padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(8px,1.4vh,18px)}
+  .home-finish .hero-layout{min-height:calc(100svh - var(--home-header-height));margin-top:0;padding-top:clamp(8px,1.8vh,24px);padding-bottom:clamp(8px,1.8vh,24px)}
+  .home-finish .hero-content h1{font-size:clamp(29px,4.8vh,38px);line-height:1.12;margin-bottom:clamp(10px,1.7vh,18px)}
+  .home-finish .tslb-service-showcase__visual{max-height:calc(100svh - 345px)}
+  .home-finish .tslb-service-showcase__footer{margin-top:clamp(7px,1.2vh,14px)}
+  .home-finish .tslb-service-showcase{margin-bottom:clamp(8px,1.3vh,18px)}
+}
