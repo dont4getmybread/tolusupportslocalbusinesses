@@ -158,3 +158,11 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .hero-content .subscription{margin-top:48px}
 .home-finish .page-section{margin-top:96px}
 @media(max-width:760px){.home-finish .hero-content h1{margin-bottom:28px}.home-finish .tslb-service-showcase{margin-bottom:31px}.home-finish .tslb-service-showcase__footer{margin-top:14px}.home-finish .tslb-service-showcase__cta{margin-top:18px}.home-finish .hero-content .subscription{margin-top:40px}.home-finish .page-section{margin-top:76px}}
+
+/* The illustrated hero ends after its closing paragraph. */
+.home-finish .hero-layout{padding-bottom:48px}
+.home-finish .after-hero{position:relative;background:#0a0a0a}
+.home-finish .after-hero__inner{max-width:1200px;margin:0 auto;padding:0 32px 104px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:104px}
+.home-finish .after-hero__inner>.hero-content{grid-column:2}
+@media(max-width:1000px){.home-finish .after-hero__inner{grid-template-columns:320px minmax(0,1fr);gap:56px}}
+@media(max-width:760px){.home-finish .after-hero__inner{grid-template-columns:1fr;gap:35px;padding:0 24px 72px}.home-finish .after-hero__inner>.hero-content{grid-column:1}}
