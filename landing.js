@@ -164,3 +164,78 @@
     document.querySelector('.podcast-directory').hidden = true;
   });
 })();
+
+/* Hero image selector: all behavior stays inside the service showcase. */
+(() => {
+  const showcase = document.querySelector('.tslb-service-showcase');
+  if (!showcase) return;
+  const tabs = [...showcase.querySelectorAll('[role="tab"]')];
+  const panel = showcase.querySelector('[role="tabpanel"]');
+  const image = showcase.querySelector('.tslb-service-showcase__image');
+  const caption = showcase.querySelector('.tslb-service-showcase__caption');
+  const pause = showcase.querySelector('.tslb-service-showcase__pause');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = 0;
+  let paused = reducedMotion;
+  let timer;
+  let switchTimer;
+
+  // Keep the current picture visible while the next one loads.
+  tabs.slice(1).forEach(tab => { const preload = new Image(); preload.src = tab.dataset.src; });
+
+  const stopTimer = () => window.clearTimeout(timer);
+  const schedule = () => {
+    stopTimer();
+    if (!paused && !showcase.matches(':hover') && !showcase.contains(document.activeElement)) {
+      timer = window.setTimeout(() => select((active + 1) % tabs.length), 6500);
+    }
+  };
+  const select = index => {
+    if (index === active) { schedule(); return; }
+    window.clearTimeout(switchTimer);
+    stopTimer();
+    const tab = tabs[index];
+    tabs.forEach((item, position) => {
+      const selected = position === index;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', tab.id);
+    active = index;
+    image.classList.add('is-changing');
+    switchTimer = window.setTimeout(() => {
+      image.src = tab.dataset.src;
+      image.alt = tab.dataset.alt;
+      caption.textContent = tab.dataset.caption;
+      image.classList.remove('is-changing');
+      schedule();
+    }, reducedMotion ? 0 : 140);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      select(next);
+    });
+  });
+
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.setAttribute('aria-label', paused ? 'Play image slideshow' : 'Pause image slideshow');
+    pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
+    schedule();
+  });
+  showcase.addEventListener('mouseenter', stopTimer);
+  showcase.addEventListener('mouseleave', schedule);
+  showcase.addEventListener('focusin', stopTimer);
+  showcase.addEventListener('focusout', () => window.setTimeout(schedule, 0));
+  schedule();
+})();
