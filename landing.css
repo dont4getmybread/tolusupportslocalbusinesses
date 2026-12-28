@@ -193,13 +193,16 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 
 /* Give the sticky introduction a quiet sense of motion. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
-  .home-finish .intro-panel{animation:tslb-intro-drift 7.5s ease-in-out infinite;transform-origin:50% 25%}
+  .home-finish .intro-panel{animation:tslb-intro-bounce 5.4s ease-in-out infinite}
   .home-finish .intro-panel .window-bar{position:relative;overflow:hidden}
   .home-finish .intro-panel .window-bar::after{content:"";position:absolute;inset:0 auto 0 -55%;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff16,transparent);transform:skewX(-18deg);animation:tslb-window-glint 9s ease-in-out infinite}
 }
-@keyframes tslb-intro-drift{
-  0%,100%{transform:translateY(0) rotate(-.25deg);box-shadow:0 24px 64px #0006}
-  50%{transform:translateY(-6px) rotate(.25deg);box-shadow:0 31px 70px #0007}
+@keyframes tslb-intro-bounce{
+  0%,100%{transform:translateY(0);box-shadow:0 24px 64px #0006}
+  35%{transform:translateY(-10px);box-shadow:0 34px 72px #0007}
+  52%{transform:translateY(2px);box-shadow:0 21px 60px #0006}
+  64%{transform:translateY(-3px);box-shadow:0 27px 66px #0007}
+  76%{transform:translateY(0);box-shadow:0 24px 64px #0006}
 }
 @keyframes tslb-window-glint{
   0%,24%{left:-55%}
