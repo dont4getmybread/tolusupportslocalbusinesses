@@ -184,3 +184,9 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 /* Separate the service image from its controls. */
 .home-finish .hero-layout .tslb-service-showcase__footer{margin-top:28px}
 @media(max-width:760px){.home-finish .hero-layout .tslb-service-showcase__footer{margin-top:24px}}
+
+/* Keep the intro card sticky through the page while retaining section spacing. */
+.home-finish .hero-layout{padding-bottom:104px}
+.home-finish .hero-content .subscription{margin-top:96px}
+@media(min-width:1001px){.home-finish .hero-content .subscription{margin-top:calc(48px + clamp(8px,1.8vh,24px))}}
+@media(max-width:760px){.home-finish .hero-layout{padding-bottom:72px}.home-finish .hero-content .subscription{margin-top:88px}}
