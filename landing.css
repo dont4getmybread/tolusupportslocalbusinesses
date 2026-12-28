@@ -190,3 +190,18 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .hero-content .subscription{margin-top:96px}
 @media(min-width:1001px){.home-finish .hero-content .subscription{margin-top:calc(48px + clamp(8px,1.8vh,24px))}}
 @media(max-width:760px){.home-finish .hero-layout{padding-bottom:72px}.home-finish .hero-content .subscription{margin-top:88px}}
+
+/* Give the sticky introduction a quiet sense of motion. */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+  .home-finish .intro-panel{animation:tslb-intro-drift 7.5s ease-in-out infinite;transform-origin:50% 25%}
+  .home-finish .intro-panel .window-bar{position:relative;overflow:hidden}
+  .home-finish .intro-panel .window-bar::after{content:"";position:absolute;inset:0 auto 0 -55%;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff16,transparent);transform:skewX(-18deg);animation:tslb-window-glint 9s ease-in-out infinite}
+}
+@keyframes tslb-intro-drift{
+  0%,100%{transform:translateY(0) rotate(-.25deg);box-shadow:0 24px 64px #0006}
+  50%{transform:translateY(-6px) rotate(.25deg);box-shadow:0 31px 70px #0007}
+}
+@keyframes tslb-window-glint{
+  0%,24%{left:-55%}
+  54%,100%{left:115%}
+}
