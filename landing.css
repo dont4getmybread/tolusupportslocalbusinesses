@@ -152,7 +152,7 @@
 iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 12px); background: #0a0a0a; }
 
 /* Give the image-led homepage room to breathe. */
-.home-finish .hero-content h1{margin-bottom:36px}
+.home-finish .hero-content h1{margin-bottom:36px;font-weight:700}
 .home-finish .tslb-service-showcase{margin-bottom:38px}
 .home-finish .tslb-service-showcase__footer{margin-top:18px;gap:16px}
 .home-finish .hero-content .subscription{margin-top:48px}
@@ -173,7 +173,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
   .home-finish .site-header{height:var(--home-header-height);padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(8px,1.4vh,18px)}
   .home-finish .hero-layout{min-height:calc(100svh - var(--home-header-height));margin-top:0;padding-top:clamp(8px,1.8vh,24px);padding-bottom:clamp(8px,1.8vh,24px)}
   .home-finish .hero-layout>.hero-content{zoom:.88;justify-self:center}
-  .home-finish .hero-content h1{max-width:none;font-size:clamp(28px,4.4vh,35px);line-height:1.12;margin-bottom:clamp(20px,3vh,28px)}
+  .home-finish .hero-content h1{max-width:none;font-size:clamp(30px,4.7vh,37px);line-height:1.1;margin-bottom:clamp(32px,4.5vh,42px)}
   .home-finish .tslb-service-showcase__visual{max-height:calc(100svh - 350px)}
   .home-finish .tslb-service-showcase__footer{margin-top:clamp(13px,2vh,19px)}
   .home-finish .tslb-service-showcase{margin-bottom:clamp(18px,2.8vh,26px)}
