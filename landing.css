@@ -146,3 +146,6 @@
 
 /* Straight edges throughout the site interface. */
 *, *::before, *::after { border-radius: 0 !important; }
+
+/* Let Spotify embeds keep their own rounded player corners. */
+iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 12px); background: #0a0a0a; }
