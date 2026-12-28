@@ -7,6 +7,20 @@
     var select = document.getElementById('audit-service');
     if (select && requested && Array.prototype.some.call(select.options, function (option) { return option.value === requested; })) select.value = requested;
   } catch (error) {}
+
+  // The icons have no configured destination yet; never invent a business social URL.
+  document.querySelectorAll('[data-contact-social]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var service = button.getAttribute('data-contact-social');
+      var status = button.closest('.contact-popover')?.querySelector('.contact-social-status');
+      var url = window.TSLB_SITE?.socialLinks?.[service];
+      if (typeof url === 'string' && /^https:\/\//i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (status) {
+        status.textContent = service + ' link is not configured yet.';
+      }
+    });
+  });
   function makeMessage(form, title) {
     var lines = [title, ''];
     new FormData(form).forEach(function (value, key) {
