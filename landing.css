@@ -170,7 +170,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 /* Keep the complete desktop hero inside the opening viewport. */
 @media(min-width:1001px){
   .home-finish{--home-header-height:clamp(64px,10svh,88px)}
-  .home-finish .site-header{height:var(--home-header-height);padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(8px,1.4vh,18px)}
+  .home-finish .site-header{position:relative;top:12px;height:var(--home-header-height);padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(8px,1.4vh,18px)}
   .home-finish .hero-layout{min-height:calc(100svh - var(--home-header-height));margin-top:0;padding-top:clamp(8px,1.8vh,24px);padding-bottom:clamp(8px,1.8vh,24px)}
   .home-finish .hero-layout>.hero-content{zoom:.88;justify-self:center;margin-top:84px}
   .home-finish .hero-content h1{max-width:none;font-size:clamp(28px,4.4vh,35px);line-height:1.12;margin-bottom:clamp(20px,3vh,28px)}
