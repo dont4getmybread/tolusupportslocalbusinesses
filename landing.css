@@ -159,22 +159,8 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .page-section{margin-top:96px}
 @media(max-width:760px){.home-finish .hero-content h1{margin-bottom:28px}.home-finish .tslb-service-showcase{margin-bottom:31px}.home-finish .tslb-service-showcase__footer{margin-top:14px}.home-finish .tslb-service-showcase__cta{margin-top:18px}.home-finish .hero-content .subscription{margin-top:40px}.home-finish .page-section{margin-top:76px}}
 
-/* Desktop homepage opens in two deliberate viewport-sized scenes. */
+/* Keep the headline accessible while the visual hero starts directly below navigation. */
 @media (min-width:1001px) {
-  html:has(body.home-finish) { scroll-snap-type:y mandatory; }
-  .home-finish .site-header {
-    min-height:100vh;
-    min-height:100svh;
-    align-items:flex-start;
-    scroll-snap-align:start;
-    scroll-snap-stop:always;
-  }
-  .home-finish .hero-layout {
-    margin-top:0;
-    padding-top:clamp(28px,7vh,64px);
-    scroll-snap-align:start;
-    scroll-snap-stop:always;
-  }
   .home-finish .hero-content h1 {
     position:absolute;
     width:1px;
@@ -185,9 +171,5 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
     clip:rect(0,0,0,0);
     white-space:nowrap;
     border:0;
-  }
-  .home-finish .tslb-service-showcase {
-    min-height:calc(100svh - clamp(28px,7vh,64px));
-    margin-bottom:0;
   }
 }
