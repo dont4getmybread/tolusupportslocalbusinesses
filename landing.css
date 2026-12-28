@@ -158,18 +158,3 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .hero-content .subscription{margin-top:48px}
 .home-finish .page-section{margin-top:96px}
 @media(max-width:760px){.home-finish .hero-content h1{margin-bottom:28px}.home-finish .tslb-service-showcase{margin-bottom:31px}.home-finish .tslb-service-showcase__footer{margin-top:14px}.home-finish .tslb-service-showcase__cta{margin-top:18px}.home-finish .hero-content .subscription{margin-top:40px}.home-finish .page-section{margin-top:76px}}
-
-/* Keep the headline accessible while the visual hero starts directly below navigation. */
-@media (min-width:1001px) {
-  .home-finish .hero-content h1 {
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-}
