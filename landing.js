@@ -239,3 +239,45 @@
   showcase.addEventListener('focusout', () => window.setTimeout(schedule, 0));
   schedule();
 })();
+
+/* Let the sticky intro card follow scroll input with a small spring bounce. */
+(() => {
+  const panel = document.querySelector('.home-finish .intro-panel');
+  if (!panel) return;
+
+  const motion = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let lastScrollY = window.scrollY;
+  let displacement = 0;
+  let velocity = 0;
+  let frame = 0;
+
+  const tick = () => {
+    if (!motion.matches) {
+      displacement = 0;
+      velocity = 0;
+      panel.style.removeProperty('--scroll-bounce');
+      frame = 0;
+      return;
+    }
+    velocity = (velocity - displacement * .16) * .75;
+    displacement = Math.max(-18, Math.min(18, displacement + velocity));
+    if (Math.abs(displacement) + Math.abs(velocity) < .12) {
+      panel.style.removeProperty('--scroll-bounce');
+      displacement = 0;
+      velocity = 0;
+      frame = 0;
+      return;
+    }
+    panel.style.setProperty('--scroll-bounce', displacement.toFixed(2) + 'px');
+    frame = window.requestAnimationFrame(tick);
+  };
+
+  window.addEventListener('scroll', () => {
+    const nextScrollY = window.scrollY;
+    const delta = nextScrollY - lastScrollY;
+    lastScrollY = nextScrollY;
+    if (!motion.matches || !delta) return;
+    velocity = Math.max(-9, Math.min(9, velocity + delta * .11));
+    if (!frame) frame = window.requestAnimationFrame(tick);
+  }, { passive: true });
+})();
