@@ -60,7 +60,7 @@
   if (!header || document.querySelector('.world-ticker')) return;
   const cities = [["Lagos","Africa/Lagos"],["Accra","Africa/Accra"],["Nairobi","Africa/Nairobi"],["Cape Town","Africa/Johannesburg"],["Freetown","Africa/Freetown"],["Monrovia","Africa/Monrovia"],["Banjul","Africa/Banjul"],["Mbabane","Africa/Mbabane"],["London","Europe/London"]];
   const formatters = cities.map(([,zone]) => new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));
-  const face='<svg class="world-ticker__face" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.2"/><path class="world-ticker__hour" d="M12 12V7"/><path class="world-ticker__minute" d="M12 12V4.5"/></svg>';
+  const face='<svg class="world-ticker__face" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5.15"/><path class="world-ticker__hour" d="M6 6V3.8"/><path class="world-ticker__minute" d="M6 6V2.2"/></svg>';
   const entries=cities.map(([city],i)=>'<li class="world-ticker__city" data-clock-index="'+i+'">'+face+'<span class="world-ticker__name">'+city+'</span><time class="world-ticker__time">--:--:--</time></li>').join('');
   const pauseIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z"/></svg>';
   const playIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l6 4-6 4z"/></svg>';

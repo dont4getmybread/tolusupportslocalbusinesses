@@ -40,15 +40,17 @@
 .world-ticker__group{display:flex;flex:none;align-items:center;justify-content:space-around;gap:32px;min-width:100vw;padding:0 16px;margin:0;list-style:none}
 .world-ticker__city{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .world-ticker__city::after{content:"";width:3px;height:3px;flex:none;background:rgba(255,255,255,.28);margin-left:24px}
-.world-ticker__face{width:9px;height:9px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
-.world-ticker__hour,.world-ticker__minute{transform-origin:12px 12px;stroke-linecap:round}
-.world-ticker__hour{transform:rotate(var(--clock-hour,0deg));stroke-width:2.2}
-.world-ticker__minute{transform:rotate(var(--clock-minute,0deg));stroke-width:1.8}
+.world-ticker__face{width:9px;height:9px;flex:none;fill:none;stroke:currentColor;stroke-width:.9;stroke-linejoin:round}
+.world-ticker__hour,.world-ticker__minute{transform-origin:6px 6px;stroke-linecap:round}
+.world-ticker__hour{transform:rotate(var(--clock-hour,0deg));stroke-width:1.2}
+.world-ticker__minute{transform:rotate(var(--clock-minute,0deg));stroke-width:1.05}
 /* Readable lighter tones of the hero's plum, blue and teal, plus the existing amber accent. */
 .world-ticker__city:nth-child(4n+1){color:#c3a0b1}
 .world-ticker__city:nth-child(4n+2){color:#9ebbd3}
 .world-ticker__city:nth-child(4n+3){color:#94c5b5}
 .world-ticker__city:nth-child(4n+4){color:#ffdb66}
+/* Nine cities means a four-colour repeat needs a different last colour at the loop seam. */
+.world-ticker__city:last-child{color:#9ebbd3}
 .world-ticker__name{color:inherit}
 .world-ticker__time{color:inherit;font-weight:500}
 .world-ticker__pause{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:24px;background:transparent;color:#d6dfd9;border:0;border-left:1px solid rgba(255,255,255,.12);padding:0}
