@@ -53,3 +53,60 @@
     });
   });
 })();
+
+/* Local times are derived from the visitor's clock using IANA time zones. */
+(() => {
+  const header = document.querySelector('.site-header, .page-header');
+  const nav = header?.querySelector('.site-nav, .page-nav');
+  if (!nav || header.querySelector('.nav-clocks')) return;
+  const cities = [["Lagos","Africa/Lagos"],["Accra","Africa/Accra"],["Nairobi","Africa/Nairobi"],["Cape Town","Africa/Johannesburg"],["Freetown","Africa/Freetown"],["Monrovia","Africa/Monrovia"],["Banjul","Africa/Banjul"],["Mbabane","Africa/Mbabane"],["London","Europe/London"]];
+  const clocks = cities.map(([city, zone]) => ({
+    city, zone,
+    formatter: new Intl.DateTimeFormat('en-GB', {
+      timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    })
+  }));
+  const face = '<svg class="nav-clock__face" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="nav-clock__rim" cx="12" cy="12" r="10.6"/><path class="nav-clock__marks" d="M12 3v1.4M21 12h-1.4M12 21v-1.4M3 12h1.4"/><path class="nav-clock__hour" d="M12 12V7"/><path class="nav-clock__minute" d="M12 12V4.5"/><path class="nav-clock__second" d="M12 14V3.4"/><circle class="nav-clock__pin" cx="12" cy="12" r="1"/></svg>';
+  const widget = document.createElement('div');
+  widget.className = 'nav-clocks';
+  widget.innerHTML = '<button type="button" class="nav-clocks__toggle" aria-expanded="false" aria-controls="nav-clock-list" aria-label="World clocks">' + face + '<span class="nav-clock__reading"><span class="nav-clock__city">Lagos</span><time class="nav-clock__time">--:--</time></span><svg class="nav-clocks__chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button><ul class="nav-clocks__list" id="nav-clock-list" aria-label="Local time in nine cities">' + clocks.map(({city}) => '<li class="nav-clock"><span class="nav-clock__reading">' + face + '<time class="nav-clock__time">--:--</time></span><span class="nav-clock__city">' + city + '</span></li>').join('') + '</ul>';
+  header.classList.add('has-world-clocks');
+  header.insertBefore(widget, nav);
+  const toggle = widget.querySelector('.nav-clocks__toggle');
+  const entries = [...widget.querySelectorAll('.nav-clock')];
+  const summary = { face: toggle.querySelector('.nav-clock__face'), time: toggle.querySelector('time') };
+  const displays = entries.map(entry => ({face: entry.querySelector('.nav-clock__face'), time: entry.querySelector('time')}));
+  const setOpen = open => {
+    widget.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('pointerdown', e => { if (!widget.contains(e.target)) setOpen(false); });
+  widget.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  function render(display, hour, minute, second) {
+    const text = hour + ':' + minute;
+    if (display.time.textContent !== text) display.time.textContent = text;
+    display.time.dateTime = text + ':' + second;
+    display.face.style.setProperty('--clock-hour', ((Number(hour) % 12) * 30 + Number(minute) / 2) + 'deg');
+    display.face.style.setProperty('--clock-minute', (Number(minute) * 6 + Number(second) / 10) + 'deg');
+    display.face.style.setProperty('--clock-second', (Number(second) * 6) + 'deg');
+  }
+  let timer;
+  function update() {
+    const now = new Date();
+    clocks.forEach(({formatter}, index) => {
+      const parts = Object.fromEntries(formatter.formatToParts(now).map(({type,value}) => [type,value]));
+      render(displays[index], parts.hour, parts.minute, parts.second);
+      if (index === 0) render(summary, parts.hour, parts.minute, parts.second);
+    });
+    clearTimeout(timer);
+    if (!document.hidden) timer = setTimeout(update, 1000 - now.getMilliseconds() + 12);
+  }
+  document.addEventListener('visibilitychange', update);
+  update();
+})();
