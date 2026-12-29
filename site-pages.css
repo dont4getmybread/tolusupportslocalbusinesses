@@ -34,7 +34,7 @@
 *, *::before, *::after { border-radius: 0 !important; }
 
 /* A separate, narrow moving world-time strip above the original navigation. */
-.world-ticker{display:flex;align-items:center;height:25px;width:100%;overflow:hidden;position:relative;z-index:6;background:rgba(0,0,0,.21);border-bottom:1px solid rgba(255,255,255,.12);color:#edf1ed;font-size:11px;line-height:1;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:0}
+.world-ticker{display:flex;align-items:center;height:25px;width:100%;overflow:hidden;position:relative;z-index:6;background:rgba(0,0,0,.21);border-bottom:1px solid rgba(255,255,255,.12);color:#edf1ed;font-family:'Space Grotesk',Arial,sans-serif;font-size:9px;line-height:1;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
 .world-ticker__window{flex:1;min-width:0;overflow:hidden}
 .world-ticker__track{display:flex;width:max-content;animation:world-ticker-travel 45s linear infinite;will-change:transform}
 .world-ticker__group{display:flex;flex:none;align-items:center;justify-content:space-around;gap:32px;min-width:100vw;padding:0 16px;margin:0;list-style:none}
