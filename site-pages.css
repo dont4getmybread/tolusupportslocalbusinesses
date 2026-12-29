@@ -41,9 +41,9 @@
 .world-ticker__city{display:flex;align-items:center;gap:9px;white-space:nowrap}
 .world-ticker__name{color:#fff;font-size:10px;font-weight:500}
 .world-ticker__time{display:flex;align-items:center;color:#ff5148;white-space:nowrap}
-.world-ticker__led{display:block;height:10px;width:45px;flex:none;overflow:visible}
-.world-ticker__led .segment{fill:#30100f}
-.world-ticker__led .segment.is-lit,.world-ticker__led .colon{fill:currentColor}
+.world-ticker__led{display:block;height:8.889px;width:40px;flex:none;overflow:visible}
+.world-ticker__led .digit{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:bevel}
+.world-ticker__led .colon{fill:currentColor}
 .world-ticker__spoken{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .world-ticker__pause{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:24px;background:transparent;color:#d6dfd9;border:0;border-left:1px solid rgba(255,255,255,.12);padding:0}
 .world-ticker__pause svg{width:11px;height:11px;fill:currentColor}
