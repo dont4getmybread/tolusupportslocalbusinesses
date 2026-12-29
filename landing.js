@@ -165,54 +165,137 @@
   });
 })();
 
-/* Hero image selector: all behavior stays inside the service showcase. */
+/* Hero image selector: one clock drives the active ring and image changes. */
 (() => {
   const showcase = document.querySelector('.tslb-service-showcase');
   if (!showcase) return;
   const tabs = [...showcase.querySelectorAll('[role="tab"]')];
+  const rings = tabs.map(tab => tab.querySelector('.tslb-service-showcase__progress-fill'));
   const panel = showcase.querySelector('[role="tabpanel"]');
-  const image = showcase.querySelector('.tslb-service-showcase__image');
+  const media = showcase.querySelector('.tslb-service-showcase__media');
   const caption = showcase.querySelector('.tslb-service-showcase__caption');
   const pause = showcase.querySelector('.tslb-service-showcase__pause');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 6500;
+  const loads = new Map();
+  let scene = media.querySelector('.tslb-service-showcase__scene');
   let active = 0;
-  let paused = reducedMotion;
-  let timer;
-  let switchTimer;
+  let paused = motion.matches;
+  let keyboardFocus = false;
+  let inView = true;
+  let switching = false;
+  let elapsed = paused ? duration : 0;
+  let previousTime = null;
+  let frame = 0;
+  let selectionRequest = 0;
+  let animations = [];
+  let outgoing = null;
 
-  // Keep the current picture visible while the next one loads.
-  tabs.slice(1).forEach(tab => { const preload = new Image(); preload.src = tab.dataset.src; });
-
-  const stopTimer = () => window.clearTimeout(timer);
-  const schedule = () => {
-    stopTimer();
-    if (!paused && !showcase.matches(':hover') && !showcase.contains(document.activeElement)) {
-      timer = window.setTimeout(() => select((active + 1) % tabs.length), 6500);
+  const paintProgress = () => {
+    rings[active].style.strokeDashoffset = String(100 * (1 - Math.min(elapsed / duration, 1)));
+  };
+  const stopClock = () => {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = null;
+  };
+  const updatePlayback = () => {
+    pause.setAttribute('aria-label', paused ? 'Play image slideshow' : 'Pause image slideshow');
+    pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
+    stopClock();
+    if (!paused && !keyboardFocus && !document.hidden && inView && !switching) {
+      frame = window.requestAnimationFrame(tick);
     }
   };
-  const select = index => {
-    if (index === active) { schedule(); return; }
-    window.clearTimeout(switchTimer);
-    stopTimer();
-    const tab = tabs[index];
-    tabs.forEach((item, position) => {
-      const selected = position === index;
-      item.setAttribute('aria-selected', String(selected));
-      item.tabIndex = selected ? 0 : -1;
-    });
-    panel.setAttribute('aria-labelledby', tab.id);
+  const tick = time => {
+    frame = 0;
+    if (document.documentElement.classList.contains('tslb-opening')) {
+      previousTime = null;
+    } else {
+      if (previousTime !== null) elapsed += time - previousTime;
+      previousTime = time;
+      paintProgress();
+      if (elapsed >= duration) {
+        select((active + 1) % tabs.length);
+        return;
+      }
+    }
+    frame = window.requestAnimationFrame(tick);
+  };
+  const loadImage = src => {
+    if (!loads.has(src)) {
+      loads.set(src, new Promise(resolve => {
+        const preload = new Image();
+        preload.onload = () => resolve(true);
+        preload.onerror = () => resolve(false);
+        preload.src = src;
+      }));
+    }
+    return loads.get(src);
+  };
+  const settleTransition = () => {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+    outgoing?.remove();
+    outgoing = null;
+    scene.removeAttribute('aria-hidden');
+  };
+
+  const select = async index => {
+    const request = ++selectionRequest;
+    stopClock();
+    settleTransition();
+    switching = true;
+    // Leave the last complete picture in place until the next asset is ready.
+    const loaded = await loadImage(tabs[index].dataset.src);
+    if (request !== selectionRequest) return;
+    if (!loaded || index === active) {
+      switching = false;
+      elapsed = paused && motion.matches ? duration : 0;
+      paintProgress();
+      updatePlayback();
+      return;
+    }
+
+    const previous = scene;
+    const next = scene.cloneNode(true);
+    const image = next.querySelector('.tslb-service-showcase__image');
+    image.src = tabs[index].dataset.src;
+    image.alt = tabs[index].dataset.alt;
+    image.removeAttribute('fetchpriority');
+    previous.setAttribute('aria-hidden', 'true');
+    media.append(next);
+    scene = next;
+    outgoing = previous;
     active = index;
-    image.classList.add('is-changing');
-    switchTimer = window.setTimeout(() => {
-      image.src = tab.dataset.src;
-      image.alt = tab.dataset.alt;
-      caption.textContent = tab.dataset.caption;
-      image.classList.remove('is-changing');
-      schedule();
-    }, reducedMotion ? 0 : 140);
+    elapsed = 0;
+    caption.textContent = tabs[index].dataset.caption;
+    panel.setAttribute('aria-labelledby', tabs[index].id);
+    tabs.forEach((tab, position) => {
+      const selected = position === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      rings[position].style.strokeDashoffset = '100';
+    });
+    if (paused && motion.matches) elapsed = duration;
+    paintProgress();
+
+    if (!motion.matches && typeof next.animate === 'function') {
+      const options = { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' };
+      animations = [
+        previous.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], options),
+        next.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], options)
+      ];
+      await Promise.allSettled(animations.map(animation => animation.finished));
+      if (request !== selectionRequest) return;
+    }
+    settleTransition();
+    switching = false;
+    updatePlayback();
   };
 
   tabs.forEach((tab, index) => {
+    loadImage(tab.dataset.src);
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
       let next;
@@ -222,6 +305,7 @@
       else if (event.key === 'End') next = tabs.length - 1;
       else return;
       event.preventDefault();
+      keyboardFocus = true;
       tabs[next].focus();
       select(next);
     });
@@ -229,15 +313,46 @@
 
   pause.addEventListener('click', () => {
     paused = !paused;
-    pause.setAttribute('aria-label', paused ? 'Play image slideshow' : 'Pause image slideshow');
-    pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
-    schedule();
+    keyboardFocus = false;
+    if (!paused && elapsed >= duration) elapsed = 0;
+    paintProgress();
+    updatePlayback();
   });
-  showcase.addEventListener('mouseenter', stopTimer);
-  showcase.addEventListener('mouseleave', schedule);
-  showcase.addEventListener('focusin', stopTimer);
-  showcase.addEventListener('focusout', () => window.setTimeout(schedule, 0));
-  schedule();
+  // Pointer interaction can keep cycling, as in the reference. Keyboard browsing pauses.
+  showcase.addEventListener('focusin', event => {
+    if (event.target !== pause && event.target.matches(':focus-visible')) {
+      keyboardFocus = true;
+      updatePlayback();
+    }
+  });
+  showcase.addEventListener('focusout', () => window.setTimeout(() => {
+    if (!showcase.contains(document.activeElement)) {
+      keyboardFocus = false;
+      updatePlayback();
+    }
+  }, 0));
+  showcase.addEventListener('pointerdown', () => {
+    keyboardFocus = false;
+    updatePlayback();
+  });
+  document.addEventListener('visibilitychange', updatePlayback);
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      paused = true;
+      settleTransition();
+      elapsed = duration;
+      paintProgress();
+    }
+    updatePlayback();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      updatePlayback();
+    }, { threshold: 0 }).observe(panel);
+  }
+  paintProgress();
+  updatePlayback();
 })();
 
 /* Let the sticky intro card follow scroll input with a small spring bounce. */
