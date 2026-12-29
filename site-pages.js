@@ -60,8 +60,7 @@
   if (!header || document.querySelector('.world-ticker')) return;
   const cities = [["Lagos","Africa/Lagos"],["Accra","Africa/Accra"],["Nairobi","Africa/Nairobi"],["Cape Town","Africa/Johannesburg"],["Freetown","Africa/Freetown"],["Monrovia","Africa/Monrovia"],["Banjul","Africa/Banjul"],["Mbabane","Africa/Mbabane"],["London","Europe/London"]];
   const formatters = cities.map(([,zone]) => new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));
-  const face='<svg class="world-ticker__face" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5.15"/><path class="world-ticker__hour" d="M6 6V3.8"/><path class="world-ticker__minute" d="M6 6V2.2"/></svg>';
-  const entries=cities.map(([city],i)=>'<li class="world-ticker__city" data-clock-index="'+i+'">'+face+'<span class="world-ticker__name">'+city+'</span><time class="world-ticker__time">--:--:--</time></li>').join('');
+  const entries=cities.map(([city],i)=>'<li class="world-ticker__city" data-clock-index="'+i+'"><span class="world-ticker__name">'+city+'</span><time class="world-ticker__time">--:--:--</time></li>').join('');
   const pauseIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z"/></svg>';
   const playIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l6 4-6 4z"/></svg>';
   const strip=document.createElement('div');
@@ -77,18 +76,16 @@
     const label=paused?'Resume world clock motion':'Pause world clock motion';
     pause.setAttribute('aria-label',label);pause.title=label;
   });
-  const displays=[...strip.querySelectorAll('[data-clock-index]')].map(el=>({index:Number(el.dataset.clockIndex),face:el.querySelector('svg'),time:el.querySelector('time')}));
+  const displays=[...strip.querySelectorAll('[data-clock-index]')].map(el=>({index:Number(el.dataset.clockIndex),time:el.querySelector('time')}));
   let timer;
   function update(){
     const now=new Date();
     const times=formatters.map(f=>Object.fromEntries(f.formatToParts(now).map(({type,value})=>[type,value])));
-    displays.forEach(({index,face,time})=>{
+    displays.forEach(({index,time})=>{
       const {hour,minute,second}=times[index];
       const value=hour+':'+minute+':'+second;
       if(time.textContent!==value) time.textContent=value;
       time.dateTime=value;
-      face.style.setProperty('--clock-hour',((Number(hour)%12)*30+Number(minute)/2)+'deg');
-      face.style.setProperty('--clock-minute',(Number(minute)*6+Number(second)/10)+'deg');
     });
     clearTimeout(timer);
     if(!document.hidden)timer=setTimeout(update,1000-now.getMilliseconds()+12);
