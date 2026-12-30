@@ -15,6 +15,7 @@
     function toggle(open) {
       trigger.setAttribute('aria-expanded', String(open));
       menu.hidden = !open;
+      trigger.setAttribute('aria-label', open ? 'Close contact options' : 'Contact us');
     }
     trigger.addEventListener('click', () => toggle(menu.hidden));
     document.addEventListener('click', event => {
@@ -84,23 +85,24 @@
   if (!header || document.querySelector('.world-ticker')) return;
   const cities = [["Lagos","Africa/Lagos"],["Accra","Africa/Accra"],["Nairobi","Africa/Nairobi"],["Cape Town","Africa/Johannesburg"],["Freetown","Africa/Freetown"],["Monrovia","Africa/Monrovia"],["Banjul","Africa/Banjul"],["Mbabane","Africa/Mbabane"],["London","Europe/London"]];
   const formatters = cities.map(([,zone]) => new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));
-  // Connected LED-style vector glyphs stay readable at the micro-display size.
-  const digitPaths=[
-    'M1.5 1.5H9.5V16.5H1.5Z',
-    'M9.5 1.5V16.5',
-    'M1.5 1.5H9.5V9H1.5V16.5H9.5',
-    'M1.5 1.5H9.5V16.5H1.5M1.5 9H9.5',
-    'M1.5 1.5V9H9.5M9.5 1.5V16.5',
-    'M9.5 1.5H1.5V9H9.5V16.5H1.5',
-    'M9.5 1.5H1.5V16.5H9.5V9H1.5',
-    'M1.5 1.5H9.5V16.5',
-    'M1.5 1.5H9.5V16.5H1.5ZM1.5 9H9.5',
-    'M9.5 16.5V1.5H1.5V9H9.5'
+  // One closed outline per numeral, with a full-width crossbar on 4 and no seams on 7.
+  // At 48 × 8 each stroke is one CSS pixel. Extra space separates the three pairs.
+  const digitPaths = [
+    'M0 0H10V16H0ZM2 2V14H8V2Z',
+    'M1 3L5 0H6V14H10V16H0V14H4V3L1 5Z',
+    'M0 0H10V9H2V14H10V16H0V7H8V2H0Z',
+    'M0 0H10V16H0V14H8V9H1V7H8V2H0Z',
+    'M0 0H2V7H8V0H10V16H8V9H0Z',
+    'M0 0H10V2H2V7H10V16H0V14H8V9H0Z',
+    'M0 0H10V2H2V7H10V16H0ZM2 9V14H8V9Z',
+    'M0 0H10V16H8V2H0Z',
+    'M0 0H10V16H0ZM2 2V7H8V2ZM2 9V14H8V9Z',
+    'M0 0H10V16H0V14H8V9H0ZM2 2V7H8V2Z'
   ];
-  const digitPositions=[0,12,29,41,58,70];
-  const led='<svg class="world-ticker__led" viewBox="0 0 81 18" aria-hidden="true" focusable="false">'+
+  const digitPositions = [0, 14, 36, 50, 72, 86];
+  const led='<svg class="world-ticker__led" viewBox="0 0 96 16" aria-hidden="true" focusable="false">'+
     digitPositions.map((x,i)=>'<path class="digit" data-led-digit="'+i+'" transform="translate('+x+' 0)" d=""/>').join('')+
-    '<path class="colon" d="M25 5h2v2h-2zM25 11h2v2h-2zM54 5h2v2h-2zM54 11h2v2h-2z"/></svg>';
+    '<path class="colon" d="M29 4h2v2h-2zM29 10h2v2h-2zM65 4h2v2h-2zM65 10h2v2h-2z"/></svg>';
   const entries=cities.map(([city],i)=>'<li class="world-ticker__city" data-clock-index="'+i+'"><span class="world-ticker__name">'+city+'</span><time class="world-ticker__time">'+led+'<span class="world-ticker__spoken">--:--:--</span></time></li>').join('');
   const strip=document.createElement('div');
   strip.className='world-ticker';

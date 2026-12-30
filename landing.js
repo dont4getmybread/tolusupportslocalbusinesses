@@ -143,6 +143,44 @@
   placeTabs(0);
   const freezeIcons = () => rail.classList.toggle('is-still', paused || !inView || keyboardFocus || document.hidden);
 
+  // Preview a service without changing the selected image or resetting its ring.
+  const details = panel.querySelector('.service-benefits');
+  const previews = [...details.children];
+  let previewIndex = -1;
+  let previewSource = '';
+  let dismissTimer;
+  function preview(index, source) {
+    clearTimeout(dismissTimer);
+    previewIndex = index;
+    previewSource = source;
+    previews.forEach((card, i) => { card.hidden = index !== i; });
+    details.setAttribute('aria-hidden', 'false');
+    panel.classList.add('has-preview');
+    stopClock();
+    if (source === 'touch') dismissTimer = window.setTimeout(dismissPreview, duration);
+  }
+  function dismissPreview() {
+    clearTimeout(dismissTimer);
+    if (previewIndex < 0) return;
+    previewIndex = -1;
+    previewSource = '';
+    // Keep the last card populated until it has slid out of the picture.
+    details.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('has-preview');
+    updatePlayback();
+  }
+  function leaveIcon() {
+    if (previewSource !== 'pointer') return;
+    clearTimeout(dismissTimer);
+    dismissTimer = window.setTimeout(dismissPreview, 65);
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!rail.contains(event.target)) dismissPreview();
+  }, { passive: true });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismissPreview();
+  });
+
   const paintProgress = () => {
     rings[active].style.strokeDashoffset = String(100 * (1 - Math.min(elapsed / duration, 1)));
   };
@@ -156,7 +194,7 @@
     pause.setAttribute('aria-label', paused ? 'Play image slideshow' : 'Pause image slideshow');
     pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
     stopClock();
-    if (!paused && !keyboardFocus && !document.hidden && inView && !switching) {
+    if (!paused && previewIndex < 0 && !keyboardFocus && !document.hidden && inView && !switching) {
       frame = window.requestAnimationFrame(tick);
     }
   };
@@ -194,7 +232,7 @@
     scene.removeAttribute('aria-hidden');
   };
 
-  const select = async index => {
+  const select = async (index, focusTab = false) => {
     const request = ++selectionRequest;
     stopClock();
     settleTransition();
@@ -231,6 +269,7 @@
       tab.tabIndex = selected ? 0 : -1;
       rings[position].style.strokeDashoffset = '100';
     });
+    if (focusTab && rail.contains(document.activeElement)) tabs[index].focus({ preventScroll: true });
     if (paused && motion.matches) elapsed = duration;
     paintProgress();
 
@@ -250,7 +289,27 @@
 
   tabs.forEach((tab, index) => {
     loadImage(tab.dataset.src);
-    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') preview(index, 'pointer');
+    });
+    tab.addEventListener('pointerleave', leaveIcon);
+    tab.addEventListener('pointercancel', leaveIcon);
+    tab.addEventListener('focus', () => {
+      if (tab.matches(':focus-visible')) preview(index, 'keyboard');
+    });
+    tab.addEventListener('blur', () => {
+      if (previewSource === 'keyboard') dismissPreview();
+    });
+    tab.addEventListener('click', event => {
+      if (event.pointerType === 'touch' || (event.detail && window.matchMedia('(hover: none)').matches)) {
+        if (previewSource === 'touch' && previewIndex === index) {
+          dismissPreview();
+          return;
+        }
+        preview(index, 'touch');
+      }
+      select(index);
+    });
     tab.addEventListener('keydown', event => {
       let next;
       if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -260,13 +319,12 @@
       else return;
       event.preventDefault();
       keyboardFocus = true;
-      select(next).then(() => {
-        if (active === next && rail.contains(document.activeElement)) tabs[next].focus({ preventScroll: true });
-      });
+      select(next, true);
     });
   });
 
   pause.addEventListener('click', () => {
+    dismissPreview();
     paused = !paused;
     keyboardFocus = false;
     if (!paused && elapsed >= duration) elapsed = 0;
