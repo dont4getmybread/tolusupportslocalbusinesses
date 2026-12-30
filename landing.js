@@ -50,7 +50,7 @@
 })();
 
 (() => {
-  const player = document.getElementById('featured-podcast');
+  let player = document.getElementById('featured-podcast');
   if (!player) return;
   const prev = document.getElementById('podcast-prev');
   const next = document.getElementById('podcast-next');
@@ -65,8 +65,16 @@
       const item = episodes[selected];
       if (!/^[a-zA-Z0-9]{22}$/.test(item.episodeId)) return;
       const src = 'https://open.spotify.com/embed/episode/' + item.episodeId;
-      if (player.src !== src) player.src = src;
-      player.title = item.episode + ' on Spotify';
+      // Chrome can retain the first lazy iframe navigation when its src changes
+      // before it enters the viewport. Give each selection a fresh frame.
+      if (player.src !== src) {
+        const frame = player.cloneNode(false);
+        frame.title = item.episode + ' on Spotify';
+        frame.loading = announce ? 'eager' : 'lazy';
+        frame.src = src;
+        player.replaceWith(frame);
+        player = frame;
+      }
       link.href = 'https://open.spotify.com/episode/' + item.episodeId;
       label.textContent = item.episode;
       counter.textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(episodes.length).padStart(2, '0');
