@@ -1,167 +1,84 @@
 'use strict';
 
 (() => {
-  const config = window.TSLB_SITE || {};
-  const dialog = document.getElementById('site-dialog');
-  const dialogTitle = document.getElementById('site-dialog-title');
-  const dialogContent = document.getElementById('site-dialog-content');
-  const referenceSubject = 'Reference Request – ToluSupportsLocalBusinesses';
-  const referenceBody = "Hello,\n\nI came across Motley Consultancy on the ToluSupportsLocalBusinesses website.\n\nI'm considering working with them and would appreciate hearing about your experience.\n\nWould you recommend their services?\n\nThank you.";
-
-  function showInformation(title, message, includeReference = false) {
-    if (!dialog) return;
-    dialogTitle.textContent = title;
-    dialogContent.replaceChildren();
-    const paragraph = document.createElement('p');
-    paragraph.textContent = message;
-    dialogContent.append(paragraph);
-    if (includeReference) {
-      const template = document.createElement('pre');
-      template.className = 'email-template';
-      template.textContent = `Subject: ${referenceSubject}\n\n${referenceBody}`;
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'glass-button';
-      copy.textContent = 'Copy email text';
-      const status = document.createElement('p');
-      status.className = 'dialog-status';
-      status.setAttribute('role', 'status');
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(template.textContent);
-          status.textContent = 'Email text copied.';
-        } catch {
-          status.textContent = 'Select the email text above to copy it.';
-        }
-      });
-      dialogContent.append(template, copy, status);
-    }
-    dialog.showModal();
-  }
-
-  dialog?.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
-
-  const safeHttps = value => {
-    try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; }
-    catch { return null; }
-  };
-
-  document.querySelectorAll('[data-motley]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (button.dataset.motley === 'website') {
-        const url = safeHttps(config.motleyWebsite);
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
-        else showInformation('Motley Consultancy', 'The client’s website link will be available here shortly.');
-      } else {
-        const email = config.motleyReferenceEmail;
-        if (typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(referenceSubject)}&body=${encodeURIComponent(referenceBody)}`;
-        } else {
-          showInformation('Contact for recommendation', 'The client’s public reference email address will be available here shortly.', true);
-        }
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-social]').forEach(button => {
-    button.addEventListener('click', () => {
-      const service = button.dataset.social;
-      const url = safeHttps(config.socialLinks?.[service]);
-      if (url) window.open(url, '_blank', 'noopener,noreferrer');
-      else showInformation(service, `Our ${service} profile will be linked here soon.`);
-    });
-  });
-
-  document.querySelectorAll('[data-policy]').forEach(button => {
-    button.addEventListener('click', () => {
-      const key = button.dataset.policy;
-      const url = safeHttps(config.policies?.[key]);
-      if (url) location.href = url;
-      else showInformation(key === 'terms' ? 'Terms' : 'Privacy', key === 'terms'
-        ? 'Our terms of use will be published here before the store opens.'
-        : 'Our privacy policy will be published here before subscriptions and the store open.');
-    });
-  });
-
   document.querySelectorAll('[data-current-year]').forEach(node => {
     node.textContent = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Africa/Lagos' }).format(new Date());
   });
 
+  const signup = document.getElementById('resource-signup');
+  if (!signup) return;
+  const result = document.getElementById('signup-status');
+  const submit = signup.querySelector('button');
+  const count = document.getElementById('resource-count');
+  async function refreshCount() {
+    try {
+      const response = await fetch('/api/subscribe');
+      if (!response.ok) return;
+      const { subscribers } = await response.json();
+      if (Number.isSafeInteger(subscribers) && subscribers > 0) {
+        count.textContent = subscribers.toLocaleString('en') + (subscribers === 1 ? ' subscriber' : ' subscribers');
+        count.hidden = false;
+      }
+    } catch { /* The form works independently of the public total. */ }
+  }
+  refreshCount();
+  signup.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled || !signup.reportValidity()) return;
+    submit.disabled = true;
+    result.textContent = 'Saving your email…';
+    try {
+      const response = await fetch(signup.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(signup)))
+      });
+      if (response.status === 400) {
+        result.textContent = 'Check your email address and try again.';
+        return;
+      }
+      if (!response.ok || !(await response.json()).ok) throw new Error();
+      signup.reset();
+      result.textContent = 'You’re on the list. We’ll email you when a tool is ready.';
+      refreshCount();
+    } catch {
+      result.textContent = 'We couldn’t save your email. Please try again in a moment.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+
+(() => {
   const player = document.getElementById('featured-podcast');
   if (!player) return;
-
-  fetch('/podcasts.json').then(response => {
-    if (!response.ok) throw new Error('Podcast recommendations unavailable');
-    return response.json();
-  }).then(shows => {
-    if (!Array.isArray(shows) || !shows.length) return;
-    // Select a different show each day, with the day starting at 06:00 Lagos time.
-    // Native show embeds fetch the publisher's current episodes from Spotify.
-    let selected = Math.floor((Date.now() - 5 * 60 * 60 * 1000) / 86400000) % shows.length;
-    const counter = document.getElementById('podcast-counter');
-    const label = document.getElementById('podcast-label');
-    const link = document.getElementById('featured-podcast-link');
-    const status = document.getElementById('podcast-status');
-
-    function embedUrl(show) {
-      if (!/^[a-zA-Z0-9]{22}$/.test(show.showId)) return null;
-      return `https://open.spotify.com/embed/show/${show.showId}?utm_source=generator`;
+  const prev = document.getElementById('podcast-prev');
+  const next = document.getElementById('podcast-next');
+  const label = document.getElementById('podcast-label');
+  const link = document.getElementById('featured-podcast-link');
+  const counter = document.getElementById('podcast-counter');
+  const status = document.getElementById('podcast-status');
+  fetch('/podcasts.json?v=episodes-1').then(response => response.json()).then(episodes => {
+    let selected = Math.floor((Date.now() - 5 * 3600000) / 86400000) % episodes.length;
+    function choose(index, announce = true) {
+      selected = (index + episodes.length) % episodes.length;
+      const item = episodes[selected];
+      if (!/^[a-zA-Z0-9]{22}$/.test(item.episodeId)) return;
+      const src = 'https://open.spotify.com/embed/episode/' + item.episodeId;
+      if (player.src !== src) player.src = src;
+      player.title = item.episode + ' on Spotify';
+      link.href = 'https://open.spotify.com/episode/' + item.episodeId;
+      label.textContent = item.episode;
+      counter.textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(episodes.length).padStart(2, '0');
+      if (announce) status.textContent = item.episode + ' from ' + item.show;
     }
-
-    function selectShow(index, announce = true) {
-      selected = (index + shows.length) % shows.length;
-      const show = shows[selected];
-      const src = embedUrl(show);
-      if (!src || !safeHttps(show.showUrl)) return;
-      player.src = src;
-      player.title = `${show.show} on Spotify`;
-      link.href = show.showUrl;
-      label.textContent = `${show.region} · ${show.show}`;
-      counter.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(shows.length).padStart(2, '0')}`;
-      if (announce) status.textContent = `Now showing ${show.show}.`;
-    }
-
-    selectShow(selected, false);
-    document.getElementById('podcast-prev').addEventListener('click', () => selectShow(selected - 1));
-    document.getElementById('podcast-next').addEventListener('click', () => selectShow(selected + 1));
-
-    const directory = document.querySelector('.podcast-directory');
-    directory.addEventListener('toggle', () => {
-      const list = document.getElementById('podcast-directory');
-      if (!directory.open || list.childElementCount) return;
-      shows.forEach(show => {
-        const src = embedUrl(show);
-        if (!src || !safeHttps(show.showUrl)) return;
-        const item = document.createElement('div');
-        item.className = 'podcast-directory-item';
-        const iframe = document.createElement('iframe');
-        iframe.className = 'spotify-frame';
-        iframe.src = src;
-        iframe.title = `${show.show} on Spotify`;
-        iframe.loading = 'lazy';
-        iframe.height = '152';
-        iframe.width = '100%';
-        iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-        const external = document.createElement('a');
-        external.className = 'text-link';
-        external.href = show.showUrl;
-        external.target = '_blank';
-        external.rel = 'noopener noreferrer';
-        external.textContent = `${show.show} ↗`;
-        item.append(iframe, external);
-        list.append(item);
-      });
-    });
+    choose(selected, false);
+    prev.addEventListener('click', () => choose(selected - 1));
+    next.addEventListener('click', () => choose(selected + 1));
   }).catch(() => {
-    // The initial native Spotify player and its listening link remain usable.
-    document.getElementById('podcast-prev').hidden = true;
-    document.getElementById('podcast-next').hidden = true;
-    document.querySelector('.podcast-directory').hidden = true;
+    // The HTML still provides the first episode.
+    prev.parentElement.hidden = true;
+    counter.hidden = true;
   });
 })();
 
@@ -191,6 +108,33 @@
   let animations = [];
   let outgoing = null;
 
+  // Four positions form a moving window onto the eight real tabs.
+  const rail = showcase.querySelector('[role="tablist"]');
+  const placeTabs = (index, animate = false) => {
+    const length = tabs.length;
+    const forward = (index - active + length) % length;
+    const steps = forward > length / 2 ? forward - length : forward;
+    tabs.forEach((tab, i) => {
+      tab.getAnimations().forEach(animation => animation.cancel());
+      const slot = (i - index + length) % length;
+      const visible = slot < 4;
+      const previous = (i - active + length) % length;
+      const wasVisible = previous < 4;
+      const from = wasVisible ? previous : slot + steps;
+      const to = visible ? slot : previous - steps;
+      const position = n => 'translate3d(' + (n * 100) + '%,0,0)';
+      tab.style.transform = position(to);
+      tab.toggleAttribute('data-offstage', !visible);
+      if (animate && !motion.matches && (visible || wasVisible)) {
+        tab.animate([{ transform: position(from), visibility: 'visible' },
+          { transform: position(to), visibility: 'visible' }],
+          { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      }
+    });
+  };
+  placeTabs(0);
+  const freezeIcons = () => rail.classList.toggle('is-still', paused || !inView || keyboardFocus || document.hidden);
+
   const paintProgress = () => {
     rings[active].style.strokeDashoffset = String(100 * (1 - Math.min(elapsed / duration, 1)));
   };
@@ -200,6 +144,7 @@
     previousTime = null;
   };
   const updatePlayback = () => {
+    freezeIcons();
     pause.setAttribute('aria-label', paused ? 'Play image slideshow' : 'Pause image slideshow');
     pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
     stopClock();
@@ -267,6 +212,7 @@
     media.append(next);
     scene = next;
     outgoing = previous;
+    placeTabs(index, true);
     active = index;
     elapsed = 0;
     caption.textContent = tabs[index].dataset.caption;
@@ -306,8 +252,9 @@
       else return;
       event.preventDefault();
       keyboardFocus = true;
-      tabs[next].focus();
-      select(next);
+      select(next).then(() => {
+        if (active === next && rail.contains(document.activeElement)) tabs[next].focus({ preventScroll: true });
+      });
     });
   });
 

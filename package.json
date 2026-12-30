@@ -1,0 +1,9 @@
+{
+  "name": "tslb-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
+  }
+}

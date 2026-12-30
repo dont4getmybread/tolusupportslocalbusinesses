@@ -7,62 +7,12 @@
 
   <title>Store — ToluSupportsLocalBusinesses</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Meet Lucy, Jack, Emma, Ella and Max — tools in development for local businesses.">
+  <meta name="description" content="Five tools in development for online shops.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- TSLB opening animation: no homepage content changes -->
-<style id="tslb-intro-style">
-  body { background: #0A0A0A; color: #FFFFFF; }
-  html.tslb-opening { overflow: hidden; }
-  .tslb-intro {
-    position: fixed; inset: 0; z-index: 2147483647;
-    display: none; place-items: center; background: #0A0A0A;
-    opacity: 1; transition: opacity .48s ease;
-  }
-  .tslb-opening .tslb-intro { display: grid; }
-  .tslb-opening .tslb-intro.is-done { opacity: 0; pointer-events: none; }
-  /* Pause the loading screen without a visible pause button. */
-  .tslb-intro.is-paused .tslb-intro__ring { opacity: 0; }
-  .tslb-intro.is-paused .tslb-intro__ring circle { animation-play-state: paused; }
-  .tslb-intro__art { position: relative; width: min(72vw, 88.3872px); aspect-ratio: 1; }
-  .tslb-intro__logo, .tslb-intro__ring {
-    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  }
-  .tslb-intro__logo { object-fit: contain; }
-  .tslb-intro__ring {
-    inset: 50% auto auto 50%; width: 145%; height: 145%;
-    transform: translate(-50%, -48%); overflow: visible;
-  }
-  .tslb-intro__ring circle {
-    fill: none; stroke: #FFFFFF; stroke-width: 24; stroke-linecap: round;
-    stroke-dasharray: 2834; stroke-dashoffset: 2834;
-    transform-origin: 624px 603px; transform: rotate(-90deg);
-    animation: tslb-ring-draw 2.15s cubic-bezier(.35,.04,.23,1) forwards;
-  }
-  @keyframes tslb-ring-draw { to { stroke-dashoffset: 0; } }
-  @media (max-width: 600px) {
-    .tslb-intro__art { width: min(82vw, 76.3344px); }
-    .tslb-intro__ring circle { stroke-width: 30; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tslb-intro, .tslb-intro__ring circle { animation: none !important; transition: none !important; }
-  }
-</style>
-<script>
-(function () {
-  try {
-    if (sessionStorage.getItem('tslb-intro-seen') !== '1' &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      /* Opening animation is reserved for the homepage. */
-    }
-  } catch (error) {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      /* Opening animation is reserved for the homepage. */
-  }
-})();
-</script>
+
 
 <style id="tslb-home-image-style">
   html,body{margin:0;min-height:100%;width:100%}
@@ -219,10 +169,11 @@
 @media(max-width:760px){.site-header{padding:22px 20px;gap:12px}.wordmark{width:125px;height:28px}.site-nav{gap:7px}.site-nav .glass-button{font-size:11px;min-height:40px;padding:10px 12px}.chat-icon{display:none}.hero-layout{margin-top:30px;grid-template-columns:1fr;gap:36px;padding:0 24px 72px}.intro-panel{position:relative;top:auto;margin:0;max-width:480px;width:100%}.hero-content{max-width:560px;width:100%}h1{font-size:32px;letter-spacing:-1px;line-height:1.2}.tslb-feature-carousel{inset:auto;width:100%;height:190px}.tweet p{font-size:14px}.tweet-header{margin-bottom:18px}.subscription{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.tslb-feature-carousel__track{animation:none;transform:none}.tslb-feature-carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.tslb-feature-carousel__group[aria-hidden]{display:none}}
 </style>
-<link rel="stylesheet" href="/landing.css">
-<script src="/site-config.js" defer></script>
-<script src="/landing.js" defer></script>
-</head><body>  <svg class="tslb-ripple-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<link rel="stylesheet" href="/landing.css?v=resources-1">
+
+<script src="/landing.js?v=resources-1" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
+<link rel="stylesheet" href="/site-pages.css?v=resources-1"><script src="/site-pages.js?v=resources-1" defer></script></head><body class="store-page">  <svg class="tslb-ripple-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
       <filter id="tslb-colour-ripple" x="-2%" y="-2%" width="104%" height="104%">
         <feTurbulence type="fractalNoise" baseFrequency=".004 .005" numOctaves="1" seed="3" result="tslb-waves">
@@ -233,4 +184,80 @@
         </feDisplacementMap>
       </filter>
     </defs>
-  </svg><div class="tslb-home-image" aria-hidden="true"><img src="/assets/tslb-home-background.png" alt="" width="1254" height="1254"></div><header class="site-header"><a href="/" aria-label="ToluSupportsLocalBusinesses home"><img class="wordmark" src="/assets/tslb-wordmark-reference.svg" alt="TSLB" width="184" height="40"></a><a class="glass-button" href="/">Back to home <span aria-hidden="true">↗</span></a></header><main class="store-main"><div class="store-intro"><h1>Tools for the day-to-day.</h1><p>Get discovered. Follow up. Bring customers back.<br>Five tools in development to help you run your business.</p></div><div class="product-list"><details class="product-card store-product" id="lucy" open><summary><svg class="folder-icon" viewBox="0 0 128 108" aria-hidden="true"><path class="folder-back" d="M5 18a8 8 0 0 1 8-8h28a10 10 0 0 1 8 4l8 10h58a8 8 0 0 1 8 8v63a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8Z"/><rect class="folder-paper" x="10" y="29" width="108" height="66" rx="4"/><path class="folder-front" d="M4 66a7 7 0 0 1 7-7h108a7 7 0 0 1 7 7v30a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/></svg><span><strong class="product-name">Lucy.</strong><span class="product-description">An AI-powered visibility agent that helps local businesses get discovered online.</span></span><span class="expand-sign" aria-hidden="true"></span></summary><div class="product-interior"><h3>What’s inside</h3><p>Google Business Profile monitoring, local SEO analysis, AI search visibility tracking, business listing management, competitor monitoring, performance dashboard.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Lucy">Ask about Lucy <span aria-hidden="true">↗</span></a></div></details><details class="product-card store-product" id="jack" open><summary><svg class="folder-icon" viewBox="0 0 128 108" aria-hidden="true"><path class="folder-back" d="M5 18a8 8 0 0 1 8-8h28a10 10 0 0 1 8 4l8 10h58a8 8 0 0 1 8 8v63a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8Z"/><rect class="folder-paper" x="10" y="29" width="108" height="66" rx="4"/><path class="folder-front" d="M4 66a7 7 0 0 1 7-7h108a7 7 0 0 1 7 7v30a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/></svg><span><strong class="product-name">Jack.</strong><span class="product-description">An AI-powered customer enquiry agent that responds to potential customers and converts enquiries into leads.</span></span><span class="expand-sign" aria-hidden="true"></span></summary><div class="product-interior"><h3>What’s inside</h3><p>WhatsApp integration, automated customer responses, lead capture, intelligent follow-ups, conversation management, lead tracking, performance dashboard.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Jack">Ask about Jack <span aria-hidden="true">↗</span></a></div></details><details class="product-card store-product" id="emma" open><summary><svg class="folder-icon" viewBox="0 0 128 108" aria-hidden="true"><path class="folder-back" d="M5 18a8 8 0 0 1 8-8h28a10 10 0 0 1 8 4l8 10h58a8 8 0 0 1 8 8v63a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8Z"/><rect class="folder-paper" x="10" y="29" width="108" height="66" rx="4"/><path class="folder-front" d="M4 66a7 7 0 0 1 7-7h108a7 7 0 0 1 7 7v30a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/></svg><span><strong class="product-name">Emma.</strong><span class="product-description">An AI-powered customer retention agent that brings previous customers back and encourages repeat purchases.</span></span><span class="expand-sign" aria-hidden="true"></span></summary><div class="product-interior"><h3>What’s inside</h3><p>Customer database, automated reactivation campaigns, customer segmentation, personalised offers, loyalty management, repeat-purchase tracking.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Emma">Ask about Emma <span aria-hidden="true">↗</span></a></div></details><details class="product-card store-product" id="ella" open><summary><svg class="folder-icon" viewBox="0 0 128 108" aria-hidden="true"><path class="folder-back" d="M5 18a8 8 0 0 1 8-8h28a10 10 0 0 1 8 4l8 10h58a8 8 0 0 1 8 8v63a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8Z"/><rect class="folder-paper" x="10" y="29" width="108" height="66" rx="4"/><path class="folder-front" d="M4 66a7 7 0 0 1 7-7h108a7 7 0 0 1 7 7v30a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/></svg><span><strong class="product-name">Ella.</strong><span class="product-description">An AI-powered reputation management agent that helps businesses build trust through customer reviews and feedback.</span></span><span class="expand-sign" aria-hidden="true"></span></summary><div class="product-interior"><h3>What’s inside</h3><p>Automated review requests, Google review monitoring, suggested review responses, customer feedback collection, sentiment analysis, reputation dashboard.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Ella">Ask about Ella <span aria-hidden="true">↗</span></a></div></details><details class="product-card store-product" id="max" open><summary><svg class="folder-icon" viewBox="0 0 128 108" aria-hidden="true"><path class="folder-back" d="M5 18a8 8 0 0 1 8-8h28a10 10 0 0 1 8 4l8 10h58a8 8 0 0 1 8 8v63a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8Z"/><rect class="folder-paper" x="10" y="29" width="108" height="66" rx="4"/><path class="folder-front" d="M4 66a7 7 0 0 1 7-7h108a7 7 0 0 1 7 7v30a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/></svg><span><strong class="product-name">Max.</strong><span class="product-description">An AI-powered booking agent that handles appointments and scheduling automatically.</span></span><span class="expand-sign" aria-hidden="true"></span></summary><div class="product-interior"><h3>What’s inside</h3><p>Online booking system, calendar integration, real-time availability, automated confirmations, appointment reminders, cancellation and rescheduling management.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Max">Ask about Max <span aria-hidden="true">↗</span></a></div></details></div></main><footer class="site-footer" aria-label="Footer"><div class="footer-grid"><section class="footer-column"><h2>Company</h2><div class="footer-links"><button class="footer-link" type="button" data-policy="terms">Terms</button><button class="footer-link" type="button" data-policy="privacy">Privacy</button></div></section><section class="footer-column"><h2>Products</h2><div class="footer-links"><a class="footer-link" href="/store.html">Store</a></div></section><section class="footer-column"><h2>Connect</h2><div class="footer-links"><button class="footer-link" type="button" data-social="Instagram">Instagram</button><button class="footer-link" type="button" data-social="X">X</button><button class="footer-link" type="button" data-social="WhatsApp">WhatsApp</button><button class="footer-link" type="button" data-social="YouTube">YouTube</button><button class="footer-link" type="button" data-social="LinkedIn">LinkedIn</button><button class="footer-link" type="button" data-social="TikTok">TikTok</button></div></section><section class="footer-column"><p class="footer-copyright">© <span data-current-year>2026</span> Tolu Supports Local Businesses Ltd</p></section></div><div class="footer-wordmark"><svg viewBox="0 0 1000 180" role="img" aria-label="TSLB"><defs><mask id="tslb-footer-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="180"><image href="/assets/tslb-wordmark-reference.svg" x="0" y="0" width="1000" height="180"/></mask></defs><g mask="url(#tslb-footer-mask)"><image class="footer-art" href="/assets/tslb-home-background.png" x="0" y="-410" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/></g></svg></div></footer><dialog class="site-dialog" id="site-dialog" aria-labelledby="site-dialog-title"><button class="dialog-close" type="button" aria-label="Close information">×</button><h2 id="site-dialog-title"></h2><div id="site-dialog-content"></div></dialog></body></html>
+  </svg><div class="tslb-home-image" aria-hidden="true"><img src="/assets/tslb-home-background.png" alt="" width="1254" height="1254"></div><header class="site-header"><a href="/" aria-label="ToluSupportsLocalBusinesses home"><img class="wordmark" src="/assets/tslb-wordmark-reference.svg" alt="TSLB" width="184" height="40"></a><a class="glass-button" href="/">Back to home <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></header><main class="store-main"><div class="store-intro"><h1>Tools for online shops</h1><p>Five resources in development. <a href="/#shop">Join the mailing list</a> to hear when they’re ready.</p></div><div class="product-list">
+  <details class="product-card store-product" id="margin">
+    <summary>
+      <svg class="folder-icon" viewBox="0 0 64 55" aria-hidden="true">
+        <defs><linearGradient id="gold-margin" x2="0" y2="1"><stop stop-color="#ffe497"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
+        <path class="folder-back" d="M2 47V9q0-5 5-5h13c4 0 5 1 7 4l2.5 3H57q5 0 5 5v31q0 4-5 4H7q-5 0-5-4Z"/>
+        <rect class="folder-paper" x="4.5" y="14" width="55" height="33" rx="2"/>
+        <path class="folder-front" d="M1 33q0-5 5-5h52q5 0 5 5v15q0 4-5 4H6q-5 0-5-4Z"/>
+        <path class="folder-open" fill="url(#gold-margin)" stroke="#ffbc22" stroke-width=".7" d="M1 37q0-4 4-4h16c5 0 7-4 11-4h26q5 0 5 4v15q0 4-5 4H6q-5 0-5-4Z"/>
+      </svg>
+      <span><strong class="product-name">Order profit calculator</strong><span class="product-description">See what you keep from a sale after discounts, delivery and fees.</span></span>
+      <span class="expand-sign" aria-hidden="true"></span>
+    </summary>
+    <div class="product-interior"><h3>What’s inside</h3><p>Enter your selling price and costs. The sheet shows your profit per order, your margin and the biggest discount you can offer before you lose money.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Order%20profit%20calculator">Ask about this tool <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+  </details>
+  <details class="product-card store-product" id="listings">
+    <summary>
+      <svg class="folder-icon" viewBox="0 0 64 55" aria-hidden="true">
+        <defs><linearGradient id="gold-listings" x2="0" y2="1"><stop stop-color="#ffe497"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
+        <path class="folder-back" d="M2 47V9q0-5 5-5h13c4 0 5 1 7 4l2.5 3H57q5 0 5 5v31q0 4-5 4H7q-5 0-5-4Z"/>
+        <rect class="folder-paper" x="4.5" y="14" width="55" height="33" rx="2"/>
+        <path class="folder-front" d="M1 33q0-5 5-5h52q5 0 5 5v15q0 4-5 4H6q-5 0-5-4Z"/>
+        <path class="folder-open" fill="url(#gold-listings)" stroke="#ffbc22" stroke-width=".7" d="M1 37q0-4 4-4h16c5 0 7-4 11-4h26q5 0 5 4v15q0 4-5 4H6q-5 0-5-4Z"/>
+      </svg>
+      <span><strong class="product-name">AI product writer</strong><span class="product-description">Turn rough product notes into listings customers can use.</span></span>
+      <span class="expand-sign" aria-hidden="true"></span>
+    </summary>
+    <div class="product-interior"><h3>What’s inside</h3><p>Paste in the materials, measurements and care instructions. Get a product title, a short description and a checklist of missing details to confirm before you publish.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20AI%20product%20writer">Ask about this tool <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+  </details>
+  <details class="product-card store-product" id="restock">
+    <summary>
+      <svg class="folder-icon" viewBox="0 0 64 55" aria-hidden="true">
+        <defs><linearGradient id="gold-restock" x2="0" y2="1"><stop stop-color="#ffe497"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
+        <path class="folder-back" d="M2 47V9q0-5 5-5h13c4 0 5 1 7 4l2.5 3H57q5 0 5 5v31q0 4-5 4H7q-5 0-5-4Z"/>
+        <rect class="folder-paper" x="4.5" y="14" width="55" height="33" rx="2"/>
+        <path class="folder-front" d="M1 33q0-5 5-5h52q5 0 5 5v15q0 4-5 4H6q-5 0-5-4Z"/>
+        <path class="folder-open" fill="url(#gold-restock)" stroke="#ffbc22" stroke-width=".7" d="M1 37q0-4 4-4h16c5 0 7-4 11-4h26q5 0 5 4v15q0 4-5 4H6q-5 0-5-4Z"/>
+      </svg>
+      <span><strong class="product-name">Restock planner</strong><span class="product-description">Find out which sizes and colours will sell out first.</span></span>
+      <span class="expand-sign" aria-hidden="true"></span>
+    </summary>
+    <div class="product-interior"><h3>What’s inside</h3><p>Import a sales and stock report. Add the time each supplier takes to deliver. The planner suggests when to reorder each item and how many units to buy.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Restock%20planner">Ask about this tool <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+  </details>
+  <details class="product-card store-product" id="cart">
+    <summary>
+      <svg class="folder-icon" viewBox="0 0 64 55" aria-hidden="true">
+        <defs><linearGradient id="gold-cart" x2="0" y2="1"><stop stop-color="#ffe497"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
+        <path class="folder-back" d="M2 47V9q0-5 5-5h13c4 0 5 1 7 4l2.5 3H57q5 0 5 5v31q0 4-5 4H7q-5 0-5-4Z"/>
+        <rect class="folder-paper" x="4.5" y="14" width="55" height="33" rx="2"/>
+        <path class="folder-front" d="M1 33q0-5 5-5h52q5 0 5 5v15q0 4-5 4H6q-5 0-5-4Z"/>
+        <path class="folder-open" fill="url(#gold-cart)" stroke="#ffbc22" stroke-width=".7" d="M1 37q0-4 4-4h16c5 0 7-4 11-4h26q5 0 5 4v15q0 4-5 4H6q-5 0-5-4Z"/>
+      </svg>
+      <span><strong class="product-name">Cart follow-up bot</strong><span class="product-description">Give shoppers who asked for a reminder a link back to their basket.</span></span>
+      <span class="expand-sign" aria-hidden="true"></span>
+    </summary>
+    <div class="product-interior"><h3>What’s inside</h3><p>Choose a delay, write the reminder and add the checkout link. The bot skips completed orders and customers who opted out.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Cart%20follow-up%20bot">Ask about this tool <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+  </details>
+  <details class="product-card store-product" id="returns">
+    <summary>
+      <svg class="folder-icon" viewBox="0 0 64 55" aria-hidden="true">
+        <defs><linearGradient id="gold-returns" x2="0" y2="1"><stop stop-color="#ffe497"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient></defs>
+        <path class="folder-back" d="M2 47V9q0-5 5-5h13c4 0 5 1 7 4l2.5 3H57q5 0 5 5v31q0 4-5 4H7q-5 0-5-4Z"/>
+        <rect class="folder-paper" x="4.5" y="14" width="55" height="33" rx="2"/>
+        <path class="folder-front" d="M1 33q0-5 5-5h52q5 0 5 5v15q0 4-5 4H6q-5 0-5-4Z"/>
+        <path class="folder-open" fill="url(#gold-returns)" stroke="#ffbc22" stroke-width=".7" d="M1 37q0-4 4-4h16c5 0 7-4 11-4h26q5 0 5 4v15q0 4-5 4H6q-5 0-5-4Z"/>
+      </svg>
+      <span><strong class="product-name">Returns tracker</strong><span class="product-description">Keep track of exchanges, refunds and the reasons customers send items back.</span></span>
+      <span class="expand-sign" aria-hidden="true"></span>
+    </summary>
+    <div class="product-interior"><h3>What’s inside</h3><p>Log each return by order number and product. Filter by the next action due or check which items come back most often and why.</p><span class="store-label">In development</span><br><a class="text-link" href="mailto:hello@tolusupportslocalbusinesses.com?subject=Enquiry%20about%20Returns%20tracker">Ask about this tool <span aria-hidden="true"><svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+  </details>
+</div></main><footer class="site-footer" aria-label="Footer"><div class="footer-grid"><section class="footer-column"><h2>Company</h2><div class="footer-links"><a class="footer-link" href="/terms.html">Terms</a><a class="footer-link" href="/privacy.html">Privacy</a></div></section><section class="footer-column"><h2>Products</h2><div class="footer-links"><a class="footer-link" href="/store.html">Store</a></div></section><section class="footer-column"><h2>Connect</h2><div class="footer-links footer-socials"><span class="footer-link footer-social" role="link" aria-disabled="true" data-social="Instagram" aria-label="Instagram unavailable" title="Instagram unavailable"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><defs><linearGradient id="insta" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#ffdc80"/><stop offset=".3" stop-color="#fc8841"/><stop offset=".6" stop-color="#f21576"/><stop offset="1" stop-color="#9063f9"/></linearGradient></defs><path fill="url(#insta)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+<span class="footer-link footer-social" role="link" aria-disabled="true" data-social="X" aria-label="X unavailable" title="X unavailable"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span>
+<a class="footer-link footer-social" data-social="WhatsApp" target="_blank" rel="noopener noreferrer" href="https://wa.me/2347043373704" aria-label="WhatsApp" title="WhatsApp"><img src="/assets/whatsapp.svg" alt="" width="20" height="20"></a>
+<span class="footer-link footer-social" role="link" aria-disabled="true" data-social="YouTube" aria-label="YouTube unavailable" title="YouTube unavailable"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="7" y="7" width="10" height="10" fill="#fff"/><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+<span class="footer-link footer-social" role="link" aria-disabled="true" data-social="LinkedIn" aria-label="LinkedIn unavailable" title="LinkedIn unavailable"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><rect x="1" y="1" width="14" height="14" fill="#fff"/><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></span>
+<span class="footer-link footer-social" role="link" aria-disabled="true" data-social="TikTok" aria-label="TikTok unavailable" title="TikTok unavailable"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span></div></section><section class="footer-column"><p class="footer-copyright">© <span data-current-year>2026</span> Tolu Supports Local Businesses Ltd</p></section></div><div class="footer-wordmark"><div class="footer-logo" role="img" aria-label="TSLB"><div class="footer-art"></div></div></div></footer></body></html>

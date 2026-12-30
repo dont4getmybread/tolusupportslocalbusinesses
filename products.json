@@ -1,32 +1,32 @@
 [
   {
-    "id": "lucy",
-    "name": "Lucy.",
-    "description": "An AI-powered visibility agent that helps local businesses get discovered online.",
-    "inside": "Google Business Profile monitoring, local SEO analysis, AI search visibility tracking, business listing management, competitor monitoring, performance dashboard."
+    "id": "margin",
+    "name": "Order profit calculator",
+    "description": "See what you keep from a sale after discounts, delivery and fees.",
+    "inside": "Enter your selling price and costs. The sheet shows your profit per order, your margin and the biggest discount you can offer before you lose money."
   },
   {
-    "id": "jack",
-    "name": "Jack.",
-    "description": "An AI-powered customer enquiry agent that responds to potential customers and converts enquiries into leads.",
-    "inside": "WhatsApp integration, automated customer responses, lead capture, intelligent follow-ups, conversation management, lead tracking, performance dashboard."
+    "id": "listings",
+    "name": "AI product writer",
+    "description": "Turn rough product notes into listings customers can use.",
+    "inside": "Paste in the materials, measurements and care instructions. Get a product title, a short description and a checklist of missing details to confirm before you publish."
   },
   {
-    "id": "emma",
-    "name": "Emma.",
-    "description": "An AI-powered customer retention agent that brings previous customers back and encourages repeat purchases.",
-    "inside": "Customer database, automated reactivation campaigns, customer segmentation, personalised offers, loyalty management, repeat-purchase tracking."
+    "id": "restock",
+    "name": "Restock planner",
+    "description": "Find out which sizes and colours will sell out first.",
+    "inside": "Import a sales and stock report. Add the time each supplier takes to deliver. The planner suggests when to reorder each item and how many units to buy."
   },
   {
-    "id": "ella",
-    "name": "Ella.",
-    "description": "An AI-powered reputation management agent that helps businesses build trust through customer reviews and feedback.",
-    "inside": "Automated review requests, Google review monitoring, suggested review responses, customer feedback collection, sentiment analysis, reputation dashboard."
+    "id": "cart",
+    "name": "Cart follow-up bot",
+    "description": "Give shoppers who asked for a reminder a link back to their basket.",
+    "inside": "Choose a delay, write the reminder and add the checkout link. The bot skips completed orders and customers who opted out."
   },
   {
-    "id": "max",
-    "name": "Max.",
-    "description": "An AI-powered booking agent that handles appointments and scheduling automatically.",
-    "inside": "Online booking system, calendar integration, real-time availability, automated confirmations, appointment reminders, cancellation and rescheduling management."
+    "id": "returns",
+    "name": "Returns tracker",
+    "description": "Keep track of exchanges, refunds and the reasons customers send items back.",
+    "inside": "Log each return by order number and product. Filter by the next action due or check which items come back most often and why."
   }
 ]

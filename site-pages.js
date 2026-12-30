@@ -8,19 +8,43 @@
     if (select && requested && Array.prototype.some.call(select.options, function (option) { return option.value === requested; })) select.value = requested;
   } catch (error) {}
 
-  // The icons have no configured destination yet; never invent a business social URL.
-  document.querySelectorAll('[data-contact-social]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var service = button.getAttribute('data-contact-social');
-      var status = button.closest('.contact-popover')?.querySelector('.contact-social-status');
-      var url = window.TSLB_SITE?.socialLinks?.[service];
-      if (typeof url === 'string' && /^https:\/\//i.test(url)) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else if (status) {
-        status.textContent = service + ' link is not configured yet.';
+  const contact = document.querySelector('.contact-nav');
+  if (contact) {
+    const trigger = contact.querySelector('button');
+    const menu = contact.querySelector('.contact-popover');
+    function toggle(open) {
+      trigger.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    }
+    trigger.addEventListener('click', () => toggle(menu.hidden));
+    document.addEventListener('click', event => {
+      if (!contact.contains(event.target)) toggle(false);
+    });
+    contact.addEventListener('focusout', event => {
+      if (event.relatedTarget && !contact.contains(event.relatedTarget)) toggle(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        toggle(false);
+        trigger.focus();
       }
     });
+  }
+
+  // Keep the actual link and button labels in a single accessible text node.
+  function wrapLabel(element, style) {
+    const label = document.createElement('span');
+    label.className = style + '-label';
+    label.append(...element.childNodes);
+    element.append(label);
+    element.classList.add(style);
+  }
+  document.querySelectorAll('.page-btn,.glass-button,.tslb-service-showcase__cta').forEach(button => wrapLabel(button,'action'));
+  document.querySelectorAll('a[href],.nav-link').forEach(link => {
+    if (link.matches('.action,.contact-icon,.icon-button,.footer-social') || !link.textContent.trim() || link.querySelector('img')) return;
+    wrapLabel(link, 'line-link');
   });
+
   function makeMessage(form, title) {
     var lines = [title, ''];
     new FormData(form).forEach(function (value, key) {
@@ -78,21 +102,15 @@
     digitPositions.map((x,i)=>'<path class="digit" data-led-digit="'+i+'" transform="translate('+x+' 0)" d=""/>').join('')+
     '<path class="colon" d="M25 5h2v2h-2zM25 11h2v2h-2zM54 5h2v2h-2zM54 11h2v2h-2z"/></svg>';
   const entries=cities.map(([city],i)=>'<li class="world-ticker__city" data-clock-index="'+i+'"><span class="world-ticker__name">'+city+'</span><time class="world-ticker__time">'+led+'<span class="world-ticker__spoken">--:--:--</span></time></li>').join('');
-  const pauseIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z"/></svg>';
-  const playIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l6 4-6 4z"/></svg>';
   const strip=document.createElement('div');
   strip.className='world-ticker';
   strip.setAttribute('role','region');
   strip.setAttribute('aria-label','Local times across nine cities');
-  strip.innerHTML='<div class="world-ticker__window"><div class="world-ticker__track"><ul class="world-ticker__group">'+entries+'</ul><ul class="world-ticker__group" aria-hidden="true">'+entries+'</ul></div></div><button class="world-ticker__pause" type="button" aria-label="Pause world clock motion" title="Pause world clock motion">'+pauseIcon+'</button>';
+  strip.innerHTML='<div class="world-ticker__window"><div class="world-ticker__track"><ul class="world-ticker__group">'+entries+'</ul><ul class="world-ticker__group" aria-hidden="true">'+entries+'</ul></div></div>';
   header.before(strip);
-  const pause=strip.querySelector('.world-ticker__pause');
-  pause.addEventListener('click',()=>{
-    const paused=strip.classList.toggle('is-paused');
-    pause.innerHTML=paused?playIcon:pauseIcon;
-    const label=paused?'Resume world clock motion':'Pause world clock motion';
-    pause.setAttribute('aria-label',label);pause.title=label;
-  });
+  const updateTheme = () => strip.classList.toggle('is-scrolled', window.scrollY > 0);
+  window.addEventListener('scroll', updateTheme, { passive: true });
+  updateTheme();
   const displays=[...strip.querySelectorAll('[data-clock-index]')].map(el=>({index:Number(el.dataset.clockIndex),time:el.querySelector('time'),spoken:el.querySelector('.world-ticker__spoken'),digits:[...el.querySelectorAll('[data-led-digit]')]}));
   let timer;
   function update(){

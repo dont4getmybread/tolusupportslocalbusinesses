@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 22 182 174">
+  <defs><g id="ribbon">
+    <path fill="#6a3bf2" d="M62 67L85 32Q89 26 99 26L129 84Q125 81 119 81H69C62 81 58 73 62 67Z"/>
+    <path fill="#8964ee" d="M90.5 27.6Q94 25.6 100 25.6H154Q164 25.6 170 35L194 71Q200 81 194 91L171 125Q164 135 156.5 124Z"/>
+  </g></defs>
+  <use href="#ribbon"/><use href="#ribbon" transform="rotate(180 108 109)"/>
+</svg>
