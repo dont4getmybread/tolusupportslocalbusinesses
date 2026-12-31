@@ -1,6 +1,9 @@
 'use strict';
 (function () {
-  document.querySelectorAll('[data-year]').forEach(function (node) { node.textContent = String(new Date().getFullYear()); });
+  document.querySelectorAll('[data-current-year]').forEach(node => {
+    node.textContent = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Africa/Lagos' }).format(new Date());
+  });
+
   // Let links from the Services page preselect the appropriate audit category.
   try {
     var requested = new URLSearchParams(window.location.search).get('service');
@@ -40,7 +43,24 @@
     element.append(label);
     element.classList.add(style);
   }
-  document.querySelectorAll('.page-btn,.glass-button,.tslb-service-showcase__cta').forEach(button => wrapLabel(button,'action'));
+  document.querySelectorAll('.page-btn,.glass-button,.tslb-service-showcase__cta').forEach(button => {
+    wrapLabel(button, 'action');
+    if (!button.querySelector('svg')) return;
+    // Touch browsers can delay :active until the finger lifts. Give the arrow
+    // immediate feedback without delaying navigation or capturing scroll gestures.
+    let release;
+    button.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' || !event.isPrimary || event.button !== 0) return;
+      clearTimeout(release);
+      button.setAttribute('data-pressed', '');
+    });
+    button.addEventListener('pointerup', () => {
+      if (button.hasAttribute('data-pressed')) {
+        release = setTimeout(() => button.removeAttribute('data-pressed'), 180);
+      }
+    });
+    button.addEventListener('pointercancel', () => button.removeAttribute('data-pressed'));
+  });
   document.querySelectorAll('a[href],.nav-link').forEach(link => {
     if (link.matches('.action,.contact-icon,.icon-button,.footer-social') || !link.textContent.trim() || link.querySelector('img')) return;
     wrapLabel(link, 'line-link');

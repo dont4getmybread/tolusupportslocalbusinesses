@@ -1,10 +1,6 @@
 'use strict';
 
 (() => {
-  document.querySelectorAll('[data-current-year]').forEach(node => {
-    node.textContent = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Africa/Lagos' }).format(new Date());
-  });
-
   const signup = document.getElementById('resource-signup');
   if (!signup) return;
   const result = document.getElementById('signup-status');

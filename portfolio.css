@@ -1,7 +1,5 @@
 /* The portfolio uses the same masthead, type and artwork as the main site. */
 .portfolio-page { --silver:#d2d5da; --rule:1px solid #ffffff80; }
-.portfolio-page .page-art img { filter:saturate(1.1) brightness(.94); }
-.portfolio-page .page-art::after { background:linear-gradient(150deg,#06040a88,#03050baf 70%); }
 .portfolio-page .page-nav .nav-link { color:var(--silver); }
 .portfolio-page .page-nav .page-btn.action:not(:hover):not(:focus-visible) {
   background:#ffffff0e; color:var(--silver); border-color:#ffffff38;
@@ -45,12 +43,28 @@
 .client-filters[hidden] + .client-grid { border-left:var(--rule); }
 .client, .no-results {
   position:relative; background:#08070be8; border-right:var(--rule); border-bottom:var(--rule);
-  min-height:202px; padding:clamp(24px,2.6vw,38px); transition:background-color .25s;
+  min-height:202px; padding:22px clamp(24px,2.6vw,38px); transition:background-color .25s;
 }
 .client h2 { margin:0; font-size:clamp(21px,1.65vw,26px); font-weight:500; line-height:1.25; letter-spacing:-.045em; }
+/* Keep the marks in the header on touch screens and when details are open. */
+.client-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  min-height:52px;
+}
+.client-heading img { display:block; flex:none; height:auto; object-fit:contain; }
+.client-heading .motley-logo { width:clamp(98px,10.6vw,145px); }
+.client-heading .mmarchive-logo { width:116px; margin:-9px -8px -9px 0; }
+@media (min-width:761px) and (max-width:860px), (max-width:620px) {
+  .client-heading { gap:8px; }
+  .client-heading h2 { font-size:19px; }
+}
+@media (min-width:761px) and (hover:hover) and (pointer:fine) {
+  .client .client-heading img { translate:0 98px; transition:translate .28s cubic-bezier(.22,.7,.25,1); }
+  .client:is(:hover,:focus-within) .client-heading img { translate:0 0; }
+}
 .client-info { margin-top:12px; }
 .client-info p, .no-results p { margin:0; font-size:15px; line-height:1.5; color:#e2e6eb; text-wrap:pretty; }
-.client-info a, .no-results button { margin-top:26px; font-size:14px; line-height:1.6; color:white; }
+.client-info a, .no-results button { margin-top:16px; font-size:14px; line-height:1.6; color:white; }
 .client-info a svg { margin-left:3px; }
 .client:focus-within,.client:hover { background:#122739c2; }
 .client-grid:has(.client[hidden]) .client:not([hidden]),
@@ -62,7 +76,7 @@
   .client:is(:hover,:focus-within) .client-info { opacity:1; transform:none; }
 }
 @media (max-width:860px) {
-  .client { padding:24px 20px; }
+  .client { padding:18px 20px; }
   .client-info p { font-size:14px; }
 }
 @media (max-width:760px) {
