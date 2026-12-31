@@ -44,7 +44,7 @@ The site sends confirmed production signups to the separate TSLB Mailing List fo
 
 The existing GET request returns only service status. It retries pending deliveries on site visits with a ten-minute CDN cache. Submissions also drain pending records. A five-minute lease prevents concurrent workers from sending the same batch. Preview signups are isolated from the real list. The mailing list stores consent for resource updates. It does not send campaigns.
 
-Vercel calls `GET /api/sync-mailing-list` daily at 16:00 UTC (within the 17:00–18:00 Lagos hour on Hobby), even without site visits. The handler requires the production-only sensitive environment variable `CRON_SECRET` and accepts Vercel’s bearer token. It drains pending records in batches using the same five-minute leases as signups. Run it from the project’s Schedules page to retry immediately. No subscriber details appear in responses or logs.
+Vercel Schedules calls `GET /api/sync-mailing-list` every half hour, even without site visits. On Hobby, Vercel spreads the start time over a 15-minute window. The handler requires the production-only sensitive environment variable `CRON_SECRET` and accepts Vercel’s bearer token. It drains pending records in batches using the same five-minute leases as signups. Run it from the project’s Schedules page to retry immediately. No subscriber details appear in responses or logs.
 
 ## Enquiries
 

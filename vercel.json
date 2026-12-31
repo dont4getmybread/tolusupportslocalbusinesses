@@ -52,10 +52,11 @@
       "destination": "/portfolio.html"
     }
   ],
-  "crons": [
-    {
+  "schedules": {
+    "sync-mailing-list": {
+      "schedule": "*/30 * * * *",
       "path": "/api/sync-mailing-list",
-      "schedule": "0 16 * * *"
+      "requestMethod": "GET"
     }
-  ]
+  }
 }
