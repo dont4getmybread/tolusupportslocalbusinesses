@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/portfolio.html",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": false
@@ -39,6 +44,12 @@
       "source": "/privacy.html",
       "destination": "/",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio.html"
     }
   ]
 }

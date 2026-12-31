@@ -5,19 +5,6 @@
   if (!signup) return;
   const result = document.getElementById('signup-status');
   const submit = signup.querySelector('button');
-  const count = document.getElementById('resource-count');
-  async function refreshCount() {
-    try {
-      const response = await fetch('/api/subscribe');
-      if (!response.ok) return;
-      const { subscribers } = await response.json();
-      if (Number.isSafeInteger(subscribers) && subscribers > 0) {
-        count.textContent = subscribers.toLocaleString('en') + (subscribers === 1 ? ' subscriber' : ' subscribers');
-        count.hidden = false;
-      }
-    } catch { /* The form works independently of the public total. */ }
-  }
-  refreshCount();
   signup.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !signup.reportValidity()) return;
@@ -36,7 +23,6 @@
       if (!response.ok || !(await response.json()).ok) throw new Error();
       signup.reset();
       result.textContent = 'You’re on the list for resources, announcements and event alerts.';
-      refreshCount();
     } catch {
       result.textContent = 'We couldn’t save your email. Please try again in a moment.';
     } finally {
