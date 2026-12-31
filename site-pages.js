@@ -4,13 +4,6 @@
     node.textContent = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Africa/Lagos' }).format(new Date());
   });
 
-  // Let links from the Services page preselect the appropriate audit category.
-  try {
-    var requested = new URLSearchParams(window.location.search).get('service');
-    var select = document.getElementById('audit-service');
-    if (select && requested && Array.prototype.some.call(select.options, function (option) { return option.value === requested; })) select.value = requested;
-  } catch (error) {}
-
   const contact = document.querySelector('.contact-nav');
   if (contact) {
     const trigger = contact.querySelector('button');
@@ -66,37 +59,26 @@
     wrapLabel(link, 'line-link');
   });
 
-  function makeMessage(form, title) {
-    var lines = [title, ''];
-    new FormData(form).forEach(function (value, key) {
-      if (!String(value).trim() || key === 'website-trap') return;
-      lines.push(key.replace(/[_-]/g,' ').replace(/\b\w/g, function (s) { return s.toUpperCase(); }) + ': ' + String(value).trim());
-    });
-    return lines.join('\n');
+  // Keep the public link usable if the Cal.com loader is blocked or still downloading.
+  const booking = document.querySelector('a.project-booking');
+  if (booking) {
+    const script = document.createElement('script');
+    script.src = 'https://app.cal.com/embed/embed.js';
+    script.async = true;
+    const cal = window.Cal = (...args) => cal.q.push(args);
+    cal.q = [];
+    cal.ns = {};
+    cal('init', { origin: 'https://app.cal.com' });
+    cal('ui', { layout: 'month_view', hideEventTypeDetails: false });
+    script.onload = () => {
+      booking.dataset.calLink = new URL(booking.href).pathname.slice(1);
+      booking.dataset.calConfig = JSON.stringify({ layout: 'month_view' });
+      booking.addEventListener('click', event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) event.preventDefault();
+      });
+    };
+    document.head.append(script);
   }
-  document.querySelectorAll('form[data-email-request]').forEach(function (form) {
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      if (form.querySelector('[name="website-trap"]')?.value) return;
-      var target = form.getAttribute('data-email-request');
-      var kind = form.getAttribute('data-kind') || 'Enquiry';
-      var text = makeMessage(form, kind + ' — ToluSupportsLocalBusinesses');
-      var subject = encodeURIComponent(kind + ' — TSLB');
-      var status = form.querySelector('.form-result');
-      var copy = form.querySelector('.copy-fallback');
-      var url = 'mailto:' + target + '?subject=' + subject + '&body=' + encodeURIComponent(text);
-      if (status) status.textContent = 'Your email app should open with your request prepared. Please press Send there to submit it. Nothing has been sent automatically.';
-      if (copy) {
-        copy.hidden = false;
-        copy.onclick = async function () {
-          try { await navigator.clipboard.writeText('To: ' + target + '\nSubject: ' + kind + ' — TSLB\n\n' + text); if (status) status.textContent = 'Request copied. Paste it into an email to ' + target + ' and send.'; }
-          catch { if (status) status.textContent = 'Copy not available. Email your request to ' + target + '.'; }
-        };
-      }
-      window.location.href = url;
-    });
-  });
 })();
 
 /* Live IANA local times in a seamless repeating ticker. */

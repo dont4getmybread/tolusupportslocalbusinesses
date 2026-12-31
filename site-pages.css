@@ -71,6 +71,12 @@
   font-weight: 440;
   font-display: swap;
 }
+@font-face {
+  font-family: "Newsreader";
+  src: url("/assets/newsreader-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root { --display: "Anthropic Serif", "Newsreader", Georgia, serif; }
 html { scroll-padding-top: 36px; }
 body:not(.home-finish) { padding-top: 25px; }
@@ -221,13 +227,17 @@ body .page-btn.action { padding:10px 14px; }
 }
 
 /* The slight curve belongs only to the resting project button. */
-body :is(.page-nav,.site-nav) a.action[href="/contact.html"] {
-  font-weight:700; font-synthesis:weight;
+body :is(.page-nav,.site-nav) a.action.project-booking {
+  font-family:"Newsreader", Georgia, serif; font-weight:700; font-synthesis:none;
+  letter-spacing:-.01em; backdrop-filter:none;
 }
-body :is(.page-nav,.site-nav) a.action[href="/contact.html"]:not(:hover,:focus-visible,:active) {
+body :is(.page-nav,.site-nav) a.action.project-booking:not(:hover,:focus-visible,:active) {
   border-radius:4px!important; background:#e9ecdf; color:#0a0a0a; border-color:#e9ecdf;
 }
-.page-nav .page-btn-primary.action::before { inset:1px; }
+/* The existing 1px border supplies the outline. Keep the label on whole pixels. */
+body :is(.site-nav,.page-nav) a.project-booking.action::before { inset:0; }
+body :is(.site-nav,.page-nav) a.project-booking .action-label { line-height:16px; }
+body :is(.site-nav,.page-nav) a.project-booking .nav-arrow { width:12px; height:12px; stroke-width:2; }
 .field[hidden] { display:none; }
 @media (min-width:761px) {
   .page-cta > .page-btn { flex:none; }
@@ -252,7 +262,7 @@ body :is(.page-nav,.site-nav) a.action[href="/contact.html"]:not(:hover,:focus-v
   .page-nav .contact-icon, .site-nav .contact-icon { width:25px; }
 }
 @media (max-width:365px) {
-  body :is(.page-nav,.site-nav) a.action[href="/contact.html"] { padding-inline:8px; }
+  body :is(.page-nav,.site-nav) a.action.project-booking { padding-inline:8px; }
 }
 
 /* Shared footer and animated wordmark. */

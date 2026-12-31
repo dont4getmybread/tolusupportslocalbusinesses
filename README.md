@@ -2,20 +2,18 @@
 
 **Source of truth:** `main` on this GitHub repository.  
 **Vercel project:** `tolusupportslocalbusinesses`  
-**Verified deployment URL:** https://tolusupportslocalbusinesses.vercel.app
+**Public website** https://tolusupportslocalbusinesses.com
+
+**Vercel deployment** https://tolusupportslocalbusinesses.vercel.app
 
 The October design work and the newer full-layout branch were consolidated into `main` on 27 December 2026. Further changes should target `main`, rather than deploying an old branch separately.
 
 ## Public pages
 
 - `/` — animated homepage, sticky introduction, eight rotating services, ecommerce resources, podcast recommendations and client references
-- `/services.html` — eight areas of tailored business support
-- `/audit.html` — Business Growth Audit enquiry
-- `/about.html` — positioning and approach
-- `/contact.html` — business enquiries
-- `/privacy.html` and `/terms.html` — basic public notices
+- `/portfolio.html` — searchable client portfolio with references and website links
 
-`/store.html` lists the five tools in development. It remains marked `noindex`. The homepage store actions stay disabled until those tools are available.
+The old HTML files are excluded from deployment. Their addresses redirect through `vercel.json`.
 
 ## Approved visual elements preserved
 
@@ -36,43 +34,39 @@ The October design work and the newer full-layout branch were consolidated into 
 - Wordmark replaced with the supplied futuristic TSLB reference, traced as `assets/tslb-wordmark-reference.svg` in white for dark backgrounds.
 - Typography uses natural case, legible sizes and normal spacing; avoid tiny uppercase tracked labels or generic AI-styled formatting in future changes.
 - All eight service descriptions have been shortened from their respective source tabs, including Local Customer Acquisition and bespoke Booking & Customer Management Systems.
-- The user is handling the custom domain separately; do not alter registrar/email DNS without explicit request.
+
 
 ## Resource mailing list
 
 The join form posts JSON to `/api/subscribe` on Node 24. A private Vercel Blob store supplies `BLOB_READ_WRITE_TOKEN` to the function. The first visit creates an empty SQLite file. Each environment has a separate object, with production at `resources/production/subscribers.sqlite`. The database contains the normalised email address and UTC signup time. Concurrent writes use the current ETag and retry on conflicts.
 
-The public GET route returns only the count. A count of zero is hidden. Authorised project members can download the database from the private store in Vercel. Keep downloads private. Use conditional writes for corrections or removals so new signups are preserved. Storage records consent to resource updates. Sending campaigns and managing automatic unsubscribes require a separate mailing provider. The privacy page gives readers a contact address for removal requests.
+The public GET route returns only the count. A count of zero is hidden. Authorised project members can download the database from the private store in Vercel. Keep downloads private. Use conditional writes for corrections or removals so new signups are preserved. Storage records consent to resource updates. Sending campaigns and managing automatic unsubscribes require a separate mailing provider.
 
 ## Enquiries
 
-Audit and contact forms prepare email drafts. Submission opens a pre-addressed email with the completed form fields. Visitors must press **Send** in their mail app. A copy fallback is available when a mail client does not open.
+Both audit links open the published TSLB Business Growth Audit. Google Forms collects verified email addresses, limits submissions to one per Google account and records responses in the linked private spreadsheet. Keep that spreadsheet private. Only the public responder link belongs in this project.
 
-Recipient addresses:
-- `hello@tolusupportslocalbusinesses.com`
-- `audit@tolusupportslocalbusinesses.com`
-
-To capture leads directly in the browser without requiring an email client, add an approved email/form provider and server endpoint. Do not claim forms submit automatically until this has been tested.
+The project button on both pages uses the Cal.com popup for [the 30-minute event](https://cal.com/dont4getmybread/30min). Its link also works directly when the embed script is unavailable. When a destination changes, update the corresponding redirect in `vercel.json`.
 
 ## Custom domain setup
 
 Both `tolusupportslocalbusinesses.com` and `www.tolusupportslocalbusinesses.com` are attached to the Vercel project. The `www` hostname redirects to the apex domain.
 
-**Registrar DNS remains necessary** unless it is already configured:
+Spaceship website records
 - Apex (`@`): `A` record → `76.76.21.21`
 - `www`: `CNAME` → `cname.vercel-dns.com`
 
 Nameservers currently reported by Vercel are SpaceShip's `launch1.spaceship.net` and `launch2.spaceship.net`. Keep all mail-related MX, SPF, DKIM and DMARC records untouched.
 
-After the custom domain is correctly routing, update canonical URLs and `sitemap.xml` to use the custom domain; resubmit the sitemap to search engines.
+Both canonical URLs and the two sitemap entries use the apex domain.
 
 ## Testing checklist
 
-- Confirm desktop and mobile display: homepage, six informational pages, and 8 service anchors.
+- Confirm desktop and mobile display: homepage, eight service tabs and portfolio.
 - Confirm the intro runs in a new browser session and can pause/resume; no loading overlay remains.
 - Check homepage animation with `prefers-reduced-motion`.
-- Test contact and audit email handoffs (including the copy fallback) with a real mail client.
+- Check Cal availability on both pages and verify that both audit links open the same published Google Form.
 - Test mobile navigation, the four visible service tabs, all five resource folders and podcast embeds.
 - Verify SSL and hostname routing after registrar DNS is updated.
 
-No public pricing or guaranteed performance claims are published. Copy and privacy/terms notices should be reviewed before accepting client enquiries.
+No public pricing or guaranteed performance claims are published.

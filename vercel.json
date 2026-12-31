@@ -1,0 +1,44 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/contact.html",
+      "destination": "https://cal.com/dont4getmybread/30min",
+      "permanent": false
+    },
+    {
+      "source": "/audit.html",
+      "destination": "https://docs.google.com/forms/d/e/1FAIpQLSdpoFl8fQy43zhJZtXwieXNlO3ElLaCHTO_yTcmv5fAk2cpww/viewform",
+      "permanent": false
+    },
+    {
+      "source": "/store.html",
+      "destination": "/#shop",
+      "permanent": false
+    },
+    {
+      "source": "/about.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

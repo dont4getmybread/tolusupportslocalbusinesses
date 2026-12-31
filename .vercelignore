@@ -1,0 +1,9 @@
+# The old page URLs are handled by vercel.json. Only deploy the two current pages.
+about.html
+audit.html
+contact.html
+privacy.html
+services.html
+store.html
+terms.html
+README.md
