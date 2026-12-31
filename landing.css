@@ -99,7 +99,7 @@
 .tslb-service-showcase__tab:not([aria-selected="true"]) .tslb-service-showcase__progress-fill{visibility:hidden}
 .tslb-service-showcase__tab:focus-visible{outline:none}
 .tslb-service-showcase__tab:focus-visible .tslb-service-showcase__progress-track{stroke-opacity:1;stroke-width:2.5}
-.tslb-service-showcase__cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;min-height:38px;padding:10px 14px;border-radius:5px;background:#e9ecdf;color:#0a0a0a;font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}
+.tslb-service-showcase__cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;min-height:38px;padding:10px 14px;border:1px solid #ffffff30;background:#ffffff0c;backdrop-filter:blur(16px);color:var(--silver);font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}
 .tslb-service-showcase__cta svg{display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.tslb-service-showcase__footer{flex-wrap:wrap}}
 @media(max-width:760px){.tslb-service-showcase__visual{border-radius:8px}.tslb-service-showcase__caption{top:10px;left:10px;max-width:calc(100% - 20px);padding:6px 8px;font-size:11px}.tslb-service-showcase__pause{right:9px;bottom:9px;width:29px;height:29px}.tslb-service-showcase__footer{display:block;margin-top:10px}.tslb-service-showcase__tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;width:100%}.tslb-service-showcase__tab{width:100%;height:36px}.tslb-service-showcase__tab>svg:not(.tslb-service-showcase__progress){width:17px;height:17px}.tslb-service-showcase__tab .tslb-service-showcase__progress{width:35px;height:35px}.tslb-service-showcase__cta{margin-top:14px}}
@@ -187,7 +187,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .tslb-service-showcase { margin-bottom:19px; }
 .home-finish .tslb-service-showcase__footer { display:flex; gap:12px; }
 .home-finish .tslb-service-showcase__cta { margin:0; font-size:15px; padding:10px 16px; }
-.tslb-service-showcase__cta.action::before { inset:1.3px; }
+.home-finish .site-nav .glass-button.action::before { inset:1px; }
 .tslb-service-showcase__tabs {
   position:relative; display:block; height:48px; flex:0 1 248px; min-width:158px; overflow:clip;
 }
@@ -340,9 +340,11 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
   color:#fff; font:440 clamp(25px,3.4svh,29px)/1.1 var(--display);
   letter-spacing:-.028em; text-wrap:balance;
 }
-/* Only the selected nav and introductory copy use silver. */
+/* Keep the existing shared hover and focus animation on both actions. */
+.home-finish .site-nav .glass-button:not(:hover):not(:focus-visible) {
+  background:#e9ecdf; color:var(--ink); border-color:#e9ecdf;
+}
 .home-finish .site-header .site-nav .nav-link,
-.home-finish .site-header .site-nav .glass-button:not(:hover):not(:focus-visible),
 .home-finish .intro-panel .tweet p { color:var(--silver); }
 .home-finish .intro-panel .tweet p a { color:#fff; }
 

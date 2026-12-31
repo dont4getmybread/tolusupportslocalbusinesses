@@ -1,9 +1,10 @@
 /* The portfolio uses the same masthead, type and artwork as the main site. */
 .portfolio-page { --silver:#d2d5da; --rule:1px solid #ffffff80; }
-.portfolio-page .page-nav .nav-link { color:var(--silver); }
-.portfolio-page .page-nav .page-btn.action:not(:hover):not(:focus-visible) {
-  background:#ffffff0e; color:var(--silver); border-color:#ffffff38;
+.portfolio-page .page-nav .line-link { color:var(--silver); font-weight:500; }
+.portfolio-page .page-nav .page-btn-primary:not(:hover):not(:focus-visible) {
+  background:#e9ecdf; color:#0a0a0a; border-color:#e9ecdf;
 }
+.portfolio-page .page-btn-primary.action::before { inset:1px; }
 .client-portfolio {
   width:min(100% - 56px,1104px);
   min-height:calc(100svh - 120px);
@@ -11,13 +12,23 @@
   padding:clamp(44px,9vh,128px) 0 clamp(95px,15vh,210px);
 }
 .portfolio-intro { max-width:530px; margin-bottom:clamp(54px,11vh,114px); }
+/* Match the homepage hero, section headings and Work with us copy. */
 .portfolio-intro h1 {
-  margin:0 0 16px; font:440 clamp(42px,4.6vw,68px)/1.05 var(--display);
-  color:white; letter-spacing:-.035em;
+  margin:0 0 16px; color:white;
+  font:440 clamp(32px,5.04svh,40px)/1.07 var(--display); letter-spacing:-.028em;
+}
+@media (min-width:1001px) and (max-height:740px) {
+  .portfolio-intro h1 { font-size:clamp(29px,4.9svh,35px); }
+}
+@media (min-width:1001px) and (max-width:1150px) {
+  .portfolio-intro h1 { font-size:clamp(28px,2.9vw,33px); }
+}
+@media (min-width:761px) and (max-width:1000px) {
+  .portfolio-intro h1 { font-size:clamp(28px,3.65vw,35px); }
 }
 .portfolio-intro p {
-  margin:0; max-width:470px; font-size:clamp(16px,1.42vw,20px);
-  line-height:1.52; letter-spacing:-.025em; text-wrap:pretty;
+  margin:0; max-width:470px; font:400 15px/1.65 Inter,Arial,sans-serif;
+  color:var(--silver); text-wrap:pretty;
 }
 .directory { display:flex; align-items:start; border-top:var(--rule); }
 .client-filters {
@@ -32,7 +43,7 @@
 .client-search input:focus-visible { outline:0; }
 .ticket-filters button {
   display:block; width:100%; padding:0 16px; height:48px; text-align:left;
-  color:inherit; font-size:16px; letter-spacing:-.025em;
+  color:inherit; font:500 15px/1.55 Inter,Arial,sans-serif;
   border:0; border-bottom:var(--rule); background:transparent;
   transition:background-color .18s, color .18s;
 }
@@ -45,51 +56,65 @@
   position:relative; background:#08070be8; border-right:var(--rule); border-bottom:var(--rule);
   min-height:202px; padding:22px clamp(24px,2.6vw,38px); transition:background-color .25s;
 }
-.client h2 { margin:0; font-size:clamp(21px,1.65vw,26px); font-weight:500; line-height:1.25; letter-spacing:-.045em; }
+.client h2 {
+  margin:0; color:white; font:440 clamp(25px,3.4svh,29px)/1.1 var(--display);
+  letter-spacing:-.028em; text-wrap:balance;
+}
 /* Keep the marks in the header on touch screens and when details are open. */
 .client-heading {
   display:flex; align-items:center; justify-content:space-between; gap:14px;
   min-height:52px;
 }
-.client-heading img { display:block; flex:none; height:auto; object-fit:contain; }
+.client-heading h2 { flex:1 0 min-content; }
+.client-heading img { display:block; flex:0 1 auto; min-width:0; max-width:39%; height:auto; object-fit:contain; }
 .client-heading .motley-logo { width:clamp(98px,10.6vw,145px); }
 .client-heading .mmarchive-logo { width:116px; margin:-9px -8px -9px 0; }
 @media (min-width:761px) and (max-width:860px), (max-width:620px) {
   .client-heading { gap:8px; }
-  .client-heading h2 { font-size:19px; }
 }
-@media (min-width:761px) and (hover:hover) and (pointer:fine) {
+@media (min-width:761px) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) {
   .client .client-heading img { translate:0 98px; transition:translate .28s cubic-bezier(.22,.7,.25,1); }
   .client:is(:hover,:focus-within) .client-heading img { translate:0 0; }
 }
 .client-info { margin-top:12px; }
-.client-info p, .no-results p { margin:0; font-size:15px; line-height:1.5; color:#e2e6eb; text-wrap:pretty; }
-.client-info a, .no-results button { margin-top:16px; font-size:14px; line-height:1.6; color:white; }
-.client-info a svg { margin-left:3px; }
+.client-info p, .no-results p {
+  margin:0; font:400 12px/1.65 Inter,Arial,sans-serif; color:#e2e6eb; text-wrap:pretty;
+}
+.client-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; margin-top:16px; }
+.client-actions > *, .no-results button {
+  padding:0; border:0; background:none; color:white;
+  font:500 15px/1.55 Inter,Arial,sans-serif; white-space:nowrap;
+}
+.client-actions a svg { margin-left:4px; }
+.client-actions a::after { transform:scaleX(1); opacity:.6; }
+.client-actions a:is(:hover,:focus-visible)::after { opacity:1; }
+.client-actions button:disabled { color:#90969e; cursor:not-allowed; }
 .client:focus-within,.client:hover { background:#122739c2; }
 .client-grid:has(.client[hidden]) .client:not([hidden]),
 .client-grid .no-results { grid-column:1/-1; }
-.no-results button { padding:0; background:none; border:0; border-bottom:1px solid var(--silver); }
+.no-results button { margin-top:16px; border-bottom:1px solid var(--silver); }
 .client-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-@media (hover:hover) and (pointer:fine) {
+@media (min-width:761px) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) {
   .client .client-info { opacity:0; transform:translateY(6px); transition:opacity .23s,transform .25s; }
   .client:is(:hover,:focus-within) .client-info { opacity:1; transform:none; }
 }
 @media (max-width:860px) {
   .client { padding:18px 20px; }
-  .client-info p { font-size:14px; }
+  .client-actions { column-gap:16px; }
 }
 @media (max-width:760px) {
   .client-portfolio { width:calc(100% - 40px); padding-block:44px 90px; }
   .portfolio-intro { margin-bottom:38px; }
-  .portfolio-intro h1 { margin-bottom:12px; }
+  .portfolio-intro h1 { font-size:clamp(25px,7.55vw,37px); margin-bottom:12px; }
+  .portfolio-intro p,.client-actions > *,.no-results button { font-size:14px; }
+  .client h2 { font-size:clamp(22px,6vw,25px); }
   .directory { display:block; }
   .client-search { height:48px; padding:0 12px; }
   .ticket-filters { display:grid; grid-template-columns:.7fr 1fr 1fr; }
   .ticket-filters button { text-align:center; height:44px; padding:0 3px; font-size:14px; }
   .ticket-filters button + button { border-left:var(--rule); }
   .client-grid { border-left:var(--rule); }
-  .client-info a { margin-top:15px; }
+  .client-actions { margin-top:15px; }
   .client,.no-results { min-height:148px; padding:23px 18px; }
   .client .client-info { opacity:1; transform:none; margin-top:8px; }
 }
