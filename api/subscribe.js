@@ -87,6 +87,7 @@ async function updateList(change) {
   }
 }
 
+const batchSize = 5;
 function saveAndClaim(db, email) {
   const inserted = email && db.prepare('INSERT OR IGNORE INTO subscribers (email, joined_at) VALUES (?, ?)').run(email, new Date().toISOString()).changes;
   if (!production) return { changed:!!inserted, rows:[] };
@@ -95,8 +96,8 @@ function saveAndClaim(db, email) {
     SELECT s.email, s.joined_at FROM subscribers s
     LEFT JOIN sheet_delivery d ON d.email=s.email AND d.joined_at=s.joined_at
     WHERE d.email IS NULL OR (d.sent=0 AND d.retry_at<=?)
-    ORDER BY (s.email=?) DESC, s.joined_at LIMIT 5
-  `).all(now, email || '');
+    ORDER BY (s.email=?) DESC, s.joined_at LIMIT ?
+  `).all(now, email || '', batchSize);
   const claim = db.prepare('INSERT OR REPLACE INTO sheet_delivery (email, joined_at, retry_at, sent) VALUES (?, ?, ?, 0)');
   for (const row of rows) claim.run(row.email, row.joined_at, now + 5 * 60 * 1000);
   return { changed:!!inserted || rows.length > 0, rows };
@@ -115,6 +116,19 @@ async function synchronise(rows) {
     return { changed:true };
   });
   if (sent.length !== rows.length) throw new Error('Retry pending');
+}
+
+// Reuse the same leases as signups and site visits. No address leaves the server
+// until this worker has committed its claim to the private database.
+export async function syncPendingSignups() {
+  if (!production) throw new Error('Production only');
+  const deadline = Date.now() + 45000;
+  do {
+    const rows = await updateList(db => saveAndClaim(db, null));
+    await synchronise(rows);
+    if (rows.length < batchSize) return;
+  } while (Date.now() < deadline);
+  throw new Error('Sync time budget reached');
 }
 
 function validEmail(email) {

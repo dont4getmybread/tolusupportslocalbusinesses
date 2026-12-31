@@ -51,5 +51,11 @@
       "source": "/portfolio",
       "destination": "/portfolio.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/sync-mailing-list",
+      "schedule": "0 16 * * *"
+    }
   ]
 }
