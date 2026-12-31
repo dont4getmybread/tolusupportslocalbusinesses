@@ -39,7 +39,7 @@
       }
       if (!response.ok || !(await response.json()).ok) throw new Error();
       signup.reset();
-      result.textContent = 'You’re on the list. We’ll email you when a tool is ready.';
+      result.textContent = 'You’re on the list for resources, announcements and event alerts.';
       refreshCount();
     } catch {
       result.textContent = 'We couldn’t save your email. Please try again in a moment.';
@@ -373,6 +373,30 @@
   const panel = document.querySelector('.home-finish .intro-panel');
   if (!panel) return;
 
+  // Keep the sticky card centred on the opening headline, image and closing copy.
+  // Only remeasure on layout changes. Scrolling still drives the spring below.
+  const columns = window.matchMedia('(min-width: 761px)');
+  const headline = document.querySelector('.hero-content h1');
+  const summary = document.querySelector('.hero-content .hero-copy');
+  function alignIntro() {
+    if (!columns.matches) {
+      panel.style.removeProperty('--intro-position');
+      return;
+    }
+    const top = headline.getBoundingClientRect().top + window.scrollY;
+    const bottom = summary.getBoundingClientRect().bottom + window.scrollY;
+    const centred = (top + bottom - panel.offsetHeight) / 2;
+    const limit = window.innerHeight - panel.offsetHeight - 16;
+    panel.style.setProperty('--intro-position', Math.max(36, Math.min(centred, limit)) + 'px');
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(alignIntro);
+    [panel, headline, summary, document.querySelector('.tslb-service-showcase'),
+      document.querySelector('.site-header')].forEach(element => observer.observe(element));
+  }
+  window.addEventListener('resize', alignIntro);
+  document.fonts.ready.then(alignIntro);
+  alignIntro();
   const motion = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
   let lastScrollY = window.scrollY;
   let displacement = 0;

@@ -1,32 +1,32 @@
 [
   {
-    "id": "margin",
-    "name": "Order profit calculator",
-    "description": "See what you keep from a sale after discounts, delivery and fees.",
-    "inside": "Enter your selling price and costs. The sheet shows your profit per order, your margin and the biggest discount you can offer before you lose money."
+    "id": "aliko",
+    "name": "Aliko",
+    "description": "Turn WhatsApp voice notes and messages into one group order.",
+    "inside": "Planning a bulk buy? Aliko sorts each buyer’s choices by size, colour and quantity, even when they change their mind. Each buyer gets a summary to confirm. You see how close you are to the supplier’s minimum."
   },
   {
-    "id": "listings",
-    "name": "AI product writer",
-    "description": "Turn rough product notes into listings customers can use.",
-    "inside": "Paste in the materials, measurements and care instructions. Get a product title, a short description and a checklist of missing details to confirm before you publish."
+    "id": "samad",
+    "name": "Samad",
+    "description": "Match bank transfers to orders, even when the buyer pays in parts.",
+    "inside": "A customer pays a deposit and a relative sends the balance. Samad compares both transfers with confirmed credits on your statement, shows what’s still owed and flags uncertain matches for you to check."
   },
   {
-    "id": "restock",
-    "name": "Restock planner",
-    "description": "Find out which sizes and colours will sell out first.",
-    "inside": "Import a sales and stock report. Add the time each supplier takes to deliver. The planner suggests when to reorder each item and how many units to buy."
+    "id": "nuga",
+    "name": "Nuga",
+    "description": "Give delivery riders clear directions from scattered WhatsApp messages.",
+    "inside": "Nuga brings together a customer’s location pin, voice directions and nearby landmarks. It asks about missing details, such as the right estate gate, then prepares one set of directions for the rider."
   },
   {
-    "id": "cart",
-    "name": "Cart follow-up bot",
-    "description": "Give shoppers who asked for a reminder a link back to their basket.",
-    "inside": "Choose a delay, write the reminder and add the checkout link. The bot skips completed orders and customers who opted out."
+    "id": "lesi",
+    "name": "Lesi",
+    "description": "See what shoppers asked for but couldn’t buy.",
+    "inside": "Lesi groups unfulfilled requests from Instagram and WhatsApp by product, size, colour and budget. See how many different shoppers wanted the same item, even if you’ve never stocked it."
   },
   {
-    "id": "returns",
-    "name": "Returns tracker",
-    "description": "Keep track of exchanges, refunds and the reasons customers send items back.",
-    "inside": "Log each return by order number and product. Filter by the next action due or check which items come back most often and why."
+    "id": "nana",
+    "name": "Nana",
+    "description": "Automate laundry bookings, pickups, drop-offs, payments and delivery.",
+    "inside": "Customers choose home pickup or a shop drop-off on WhatsApp. Nana books a slot, records special care instructions, sends a payment link and confirms payment. When the laundry is ready, Nana schedules collection or return delivery."
   }
 ]
