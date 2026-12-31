@@ -11,7 +11,7 @@ The October design work and the newer full-layout branch were consolidated into 
 ## Public pages
 
 - `/` — animated homepage, sticky introduction, eight rotating services, ecommerce resources, podcast recommendations and client references
-- `/portfolio.html` — searchable client portfolio with references and website links
+- `/portfolio` — searchable client portfolio with references and website links
 
 The old HTML files are excluded from deployment. Their addresses redirect through `vercel.json`.
 
@@ -38,9 +38,11 @@ The old HTML files are excluded from deployment. Their addresses redirect throug
 
 ## Resource mailing list
 
-The join form posts JSON to `/api/subscribe` on Node 24. A private Vercel Blob store supplies `BLOB_READ_WRITE_TOKEN` to the function. The first visit creates an empty SQLite file. Each environment has a separate object, with production at `resources/production/subscribers.sqlite`. The database contains the normalised email address and UTC signup time. Concurrent writes use the current ETag and retry on conflicts.
+The join form posts JSON to `/api/subscribe` on Node 24. A private Vercel Blob store supplies `BLOB_READ_WRITE_TOKEN` to the function. The first signup creates the SQLite database. Each environment has a separate object, with production at `resources/production/subscribers.sqlite`. The database contains the normalised email address and UTC signup time. Concurrent writes use the current ETag and retry on conflicts.
 
-The public GET route returns only the count. A count of zero is hidden. Authorised project members can download the database from the private store in Vercel. Keep downloads private. Use conditional writes for corrections or removals so new signups are preserved. Storage records consent to resource updates. Sending campaigns and managing automatic unsubscribes require a separate mailing provider.
+The site sends confirmed production signups to the separate TSLB Mailing List form. A private Google Sheet receives the raw records. Its Subscribers tab displays the email and original signup time in Lagos, with identical retries shown once. Keep the editor, response summary and spreadsheet private. If the form changes, verify the published URL, question name and sheet formula before switching over.
+
+The existing GET request returns only service status. It retries pending deliveries on site visits with a ten-minute CDN cache. Submissions also drain pending records. A five-minute lease prevents concurrent workers from sending the same batch. Preview signups are isolated from the real list. The mailing list stores consent for resource updates. It does not send campaigns.
 
 ## Enquiries
 

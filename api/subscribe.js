@@ -5,56 +5,116 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-// The SQLite file lives only in private Blob storage and a per-request temp directory.
-// Every write compares the previous ETag so overlapping signups cannot replace each other.
+const production = process.env.VERCEL_ENV === 'production';
 const key = 'resources/' + (process.env.VERCEL_ENV || 'development') + '/subscribers.sqlite';
 const access = 'private';
-const table = 'CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, joined_at TEXT NOT NULL)';
 
-async function updateList(email) {
+// Use the published, write-only mailing-list form, never the business audit.
+const form = 'https://docs.google.com/forms/d/e/1FAIpQLSdVmn6ry9T6QxfT72zufIiUzz91eq4EWW5phwrjQC56MD_Nzw/';
+const recordPrefix = 'tslb-75d5efb2b894d1993aea';
+let fieldName;
+async function signupField() {
+  if (fieldName) return fieldName;
+  const page = await fetch(form + 'viewform?hl=en', { redirect:'error', signal:AbortSignal.timeout(4500) });
+  if (!page.ok) throw new Error('Form unavailable');
+  const html = (await page.text()).replaceAll('&quot;', '"');
+  if (!html.includes('TSLB Mailing List') || !html.includes('Website signup record')) {
+    throw new Error('Unexpected form');
+  }
+  // Resolve the single published short-answer input. Fail closed if its schema changes.
+  const names = new Set([...html.matchAll(/name="(entry\.\d+)(?:_sentinel)?"/g)].map(m => m[1]));
+  const question = html.match(/"Website signup record",null,0,\[\[(\d+),/);
+  if (question) names.add('entry.' + question[1]);
+  if (names.size !== 1) throw new Error('Unexpected input');
+  fieldName = [...names][0];
+  return fieldName;
+}
+
+async function sendRecord({email, joined_at}) {
+  const field = await signupField();
+  const joined = Date.parse(joined_at);
+  if (!Number.isFinite(joined) || !validEmail(email)) throw new Error('Invalid signup');
+  const response = await fetch(form + 'formResponse?hl=en', {
+    method:'POST', redirect:'error', signal:AbortSignal.timeout(5000),
+    body:new URLSearchParams({ [field]: recordPrefix + ' ' + joined + ' ' + email })
+  });
+  if (!response.ok || !/your response has been recorded|freebirdFormviewerViewResponseConfirmationMessage/i.test(await response.text())) {
+    fieldName = undefined;
+    throw new Error('Sync not confirmed');
+  }
+}
+
+// The subscriber and delivery state share one ETag-protected SQLite snapshot.
+// Never send to Sheets inside this retry loop, since a competing writer may win.
+async function updateList(change) {
   for (let attempt = 0; attempt < 5; attempt++) {
-    const snapshot = await get(key, { access, useCache: false });
+    const snapshot = await get(key, { access, useCache:false });
     if (snapshot && (!snapshot.blob.etag || snapshot.statusCode !== 200)) throw new Error('Unavailable snapshot');
     const dir = await mkdtemp(join(tmpdir(), 'resources-'));
     const file = join(dir, 'list.sqlite');
     try {
       if (snapshot) {
         const buffer = await new Response(snapshot.stream).arrayBuffer();
-        await writeFile(file, new Uint8Array(buffer), { mode: 0o600 });
+        await writeFile(file, new Uint8Array(buffer), { mode:0o600 });
       }
       const db = new DatabaseSync(file);
-      let count, changed = false;
+      let result;
       try {
-        if (!snapshot) db.exec(table);
-        if (email) {
-          const insert = db.prepare('INSERT OR IGNORE INTO subscribers (email, joined_at) VALUES (?, ?)');
-          changed = insert.run(email, new Date().toISOString()).changes > 0;
-        }
-        count = db.prepare('SELECT COUNT(*) AS total FROM subscribers').get().total;
+        db.exec('CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, joined_at TEXT NOT NULL)');
+        // An existing subscriber without a delivery entry is queued for backfill.
+        db.exec('CREATE TABLE IF NOT EXISTS sheet_delivery (email TEXT PRIMARY KEY, joined_at TEXT NOT NULL, retry_at INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)');
+        result = change(db);
       } finally {
         db.close();
       }
-      // Provision the empty table on first access. Existing GETs and duplicates are read-only.
-      if (!snapshot || changed) {
-        const bytes = await readFile(file);
+      if (result.changed) {
         try {
-          await put(key, bytes, {
-            access, addRandomSuffix: false, contentType: 'application/vnd.sqlite3',
-            ...(snapshot ? { ifMatch: snapshot.blob.etag } : { allowOverwrite: false })
+          await put(key, await readFile(file), {
+            access, addRandomSuffix:false, contentType:'application/vnd.sqlite3',
+            ...(snapshot ? { ifMatch:snapshot.blob.etag } : { allowOverwrite:false })
           });
         } catch (error) {
-          // A competing first write may also return an "already exists" conflict.
           if (snapshot && !(error instanceof BlobPreconditionFailedError)) throw error;
           if (attempt === 4) throw error;
           await sleep((40 + Math.random() * 80) * (attempt + 1));
           continue;
         }
       }
-      return count;
+      return result.rows;
     } finally {
-      await rm(dir, { recursive: true, force: true });
+      await rm(dir, { recursive:true, force:true });
     }
   }
+}
+
+function saveAndClaim(db, email) {
+  const inserted = email && db.prepare('INSERT OR IGNORE INTO subscribers (email, joined_at) VALUES (?, ?)').run(email, new Date().toISOString()).changes;
+  if (!production) return { changed:!!inserted, rows:[] };
+  const now = Date.now();
+  const rows = db.prepare(`
+    SELECT s.email, s.joined_at FROM subscribers s
+    LEFT JOIN sheet_delivery d ON d.email=s.email AND d.joined_at=s.joined_at
+    WHERE d.email IS NULL OR (d.sent=0 AND d.retry_at<=?)
+    ORDER BY (s.email=?) DESC, s.joined_at LIMIT 5
+  `).all(now, email || '');
+  const claim = db.prepare('INSERT OR REPLACE INTO sheet_delivery (email, joined_at, retry_at, sent) VALUES (?, ?, ?, 0)');
+  for (const row of rows) claim.run(row.email, row.joined_at, now + 5 * 60 * 1000);
+  return { changed:!!inserted || rows.length > 0, rows };
+}
+
+async function synchronise(rows) {
+  if (!rows.length) return;
+  // First delivery and retries always use the original timestamp. The private
+  // sheet deduplicates identical records if a timeout follows a successful POST.
+  await signupField();
+  const results = await Promise.allSettled(rows.map(sendRecord));
+  const sent = rows.filter((_,i) => results[i].status === 'fulfilled');
+  if (sent.length) await updateList(db => {
+    const mark = db.prepare('UPDATE sheet_delivery SET sent=1 WHERE email=? AND joined_at=?');
+    for (const row of sent) mark.run(row.email, row.joined_at);
+    return { changed:true };
+  });
+  if (sent.length !== rows.length) throw new Error('Retry pending');
 }
 
 function validEmail(email) {
@@ -79,32 +139,35 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!['GET', 'POST'].includes(req.method)) {
     res.setHeader('Allow', 'GET, POST');
-    return res.status(405).json({ ok: false });
+    return res.status(405).json({ ok:false });
   }
   try {
     if (req.method === 'GET') {
-      const subscribers = await updateList(null);
-      res.setHeader('Vercel-CDN-Cache-Control', 'max-age=30, stale-while-revalidate=30');
-      return res.status(200).json({ subscribers });
+      // Coalesce routine page loads at the CDN. No list size or address is returned.
+      if (production) await synchronise(await updateList(db => saveAndClaim(db, null)));
+      else if (process.env.VERCEL_ENV === 'preview') await signupField();
+      res.setHeader('Vercel-CDN-Cache-Control', 'max-age=600, stale-while-revalidate=60');
+      return res.status(200).json({ ok:true });
     }
     if (req.headers.origin && req.headers.origin !== 'https://' + req.headers.host) {
-      return res.status(403).json({ ok: false });
+      return res.status(403).json({ ok:false });
     }
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) {
-      return res.status(415).json({ ok: false });
+      return res.status(415).json({ ok:false });
     }
-    if (Number(req.headers['content-length']) > 2048) return res.status(413).json({ ok: false });
-    if (req.body?.website) return res.status(200).json({ ok: true });
+    if (Number(req.headers['content-length']) > 2048) return res.status(413).json({ ok:false });
+    if (req.body?.website) return res.status(200).json({ ok:true });
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-    if (!validEmail(email)) return res.status(400).json({ ok: false });
+    if (!validEmail(email)) return res.status(400).json({ ok:false });
     if (limited(req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || 'local')) {
-      return res.status(429).json({ ok: false });
+      return res.status(429).json({ ok:false });
     }
-    await updateList(email);
-    // Respond identically to a repeat signup, with no subscriber details or email in the URL.
-    return res.status(200).json({ ok: true });
+    const rows = await updateList(db => saveAndClaim(db, email));
+    // The private database is authoritative even while Google is unavailable.
+    try { await synchronise(rows); } catch { console.warn('Mailing list sync pending'); }
+    return res.status(200).json({ ok:true });
   } catch (error) {
-    console.error('Resource database unavailable', error.name);
-    return res.status(503).json({ ok: false });
+    console.error('Resource database or sync unavailable', error.name);
+    return res.status(503).json({ ok:false });
   }
 }

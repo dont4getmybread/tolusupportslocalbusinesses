@@ -5,6 +5,8 @@
   if (!signup) return;
   const result = document.getElementById('signup-status');
   const submit = signup.querySelector('button');
+  // The cached maintenance request retries missed deliveries without exposing the list.
+  fetch(signup.action, { priority: 'low' }).catch(() => {});
   signup.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !signup.reportValidity()) return;
