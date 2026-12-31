@@ -9,6 +9,52 @@
   const status = document.querySelector('.client-status');
   let category = 'all';
 
+  // Respond to the pointer in use, including a mouse on a touchscreen laptop.
+  // Without JavaScript the links stay visible and usable.
+  clients.forEach((client, index) => {
+    const heading = client.querySelector('h2');
+    const info = client.querySelector('.client-info');
+    const toggle = document.createElement('button');
+    info.id = 'client-details-' + index;
+    toggle.type = 'button';
+    toggle.className = 'client-toggle';
+    toggle.textContent = heading.textContent;
+    toggle.setAttribute('aria-controls', info.id);
+    heading.replaceChildren(toggle);
+
+    function reveal(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      client.classList.toggle('is-open', open);
+    }
+    reveal(false);
+
+    let hovering = false;
+    client.addEventListener('pointerenter', event => {
+      hovering = event.pointerType === 'mouse';
+      if (hovering) reveal(true);
+    });
+    client.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = false;
+      if (!info.querySelector(':focus-visible')) reveal(false);
+    });
+    toggle.addEventListener('click', event => {
+      if (!hovering || event.detail === 0) reveal(!client.classList.contains('is-open'));
+    });
+    client.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      toggle.focus();
+      reveal(false);
+    });
+    client.addEventListener('focusout', event => {
+      if (!hovering && !client.contains(event.relatedTarget)) reveal(false);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!client.contains(event.target)) reveal(false);
+    });
+  });
+  document.querySelector('.client-grid').classList.add('enhanced');
+
   function normalise(value) {
     return value.toLowerCase().replace(/[^a-z0-9]/g, '');
   }

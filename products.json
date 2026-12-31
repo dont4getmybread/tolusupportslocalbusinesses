@@ -8,7 +8,7 @@
   {
     "id": "samad",
     "name": "Samad",
-    "description": "Match bank transfers to orders, even when the buyer pays in parts.",
+    "description": "Match bank transfers to orders, even when the buyer pays in instalments.",
     "inside": "A customer pays a deposit and a relative sends the balance. Samad compares both transfers with confirmed credits on your statement, shows what’s still owed and flags uncertain matches for you to check."
   },
   {
