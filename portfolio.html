@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client portfolio — ToluSupportsLocalBusinesses</title>
+  <meta name="description" content="Explore the small and medium-sized businesses we’ve worked with in professional services and ecommerce.">
+  <link rel="canonical" href="https://tolusupportslocalbusinesses.vercel.app/portfolio.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
+<link rel="stylesheet" href="/site-pages.css?v=agents-1">
+  <link rel="stylesheet" href="/portfolio.css?v=clients-1">
+  <script src="/site-pages.js?v=detail-1" defer></script>
+  <script src="/portfolio.js?v=clients-1" defer></script>
+</head>
+<body class="portfolio-page">
+<div class="page-art" aria-hidden="true"><img src="/assets/tslb-home-background.png" alt=""></div>
+<header class="page-header"><a href="/" aria-label="TSLB home"><img class="page-logo" src="/assets/tslb-wordmark-reference.svg" width="186" height="43" alt="ToluSupportsLocalBusinesses"></a><nav class="page-nav" aria-label="Main navigation"><a href="/">Home</a><div class="contact-nav">
+  <button type="button" class="nav-link" aria-expanded="false" aria-controls="contact-options">Contact us</button>
+  <div class="contact-popover" id="contact-options" role="group" aria-label="Contact options" hidden>
+    <a href="https://wa.me/2347043373704" class="contact-icon" target="_blank" rel="noopener noreferrer" aria-label="Send a text on WhatsApp"><img src="/assets/whatsapp.svg" width="24" height="24" alt=""><span>Send a text</span></a>
+    <a href="mailto:hello@tolusupportslocalbusinesses.com" class="contact-icon" aria-label="Send an email via Spacemail"><img src="/assets/spacemail.svg" width="25" height="25" alt=""><span>Send an email</span></a>
+  </div>
+</div><a class="page-btn page-btn-primary" href="/audit.html">Request an audit <svg class="nav-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9"/></svg></a></nav></header>
+<main class="client-portfolio" id="main">
+  <div class="portfolio-intro">
+    <h1>Client portfolio</h1>
+    <p>Meet the small and medium-sized businesses we’ve worked with, from legal and privacy advisers to independent retailers.</p>
+  </div>
+  <section class="directory" aria-label="Our clients">
+    <div class="client-filters" hidden>
+      <label class="client-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" name="client" placeholder="Search" aria-label="Search clients" autocomplete="off" aria-controls="client-grid">
+      </label>
+      <div class="ticket-filters" role="group" aria-label="Filter by type of business">
+        <button type="button" data-category="all" aria-pressed="true" aria-controls="client-grid">All</button>
+        <button type="button" data-category="high-ticket" aria-pressed="false" aria-controls="client-grid">High ticket</button>
+        <button type="button" data-category="low-ticket" aria-pressed="false" aria-controls="client-grid">Low ticket</button>
+      </div>
+    </div>
+    <div id="client-grid" class="client-grid">
+      <article class="client" data-ticket="high-ticket" data-keywords="Motley Consultancy law firm regulatory advisory">
+        <h2>Motley+Co</h2>
+        <div class="client-info">
+          <p>Legal, privacy and regulatory consultancy</p>
+          <a href="mailto:EDDAVIDK@gmail.com?subject=Reference%20Request%20%E2%80%93%20ToluSupportsLocalBusinesses&amp;body=Hello%2C%0A%0AI%20came%20across%20Motley%20Consultancy%20on%20the%20ToluSupportsLocalBusinesses%20website.%0A%0AI%27m%20considering%20working%20with%20them%20and%20would%20appreciate%20hearing%20about%20your%20experience.%0A%0AWould%20you%20recommend%20their%20services%3F%0A%0AThank%20you." aria-label="Email Motley+Co for a reference">Request a reference <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+        </div>
+      </article>
+      <article class="client" data-ticket="low-ticket" data-keywords="MMArchive MMA clothing fashion boutique football shirts band tees">
+        <h2>MM Archive</h2>
+        <div class="client-info">
+          <p>Ecommerce and vintage clothing</p>
+          <a href="https://mmarchive.net/" target="_blank" rel="noopener noreferrer" aria-label="Visit MM Archive’s website">Visit website <svg class="link-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+        </div>
+      </article>
+      <div class="no-results" hidden>
+        <p>No clients match your search.</p>
+        <button type="button">Show all clients</button>
+      </div>
+    </div>
+    <div class="client-status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="page-footer"><p>© <span data-year>2026</span> ToluSupportsLocalBusinessesLtd<br>More customers. Less wasted time.</p><div class="page-footer-links"><span role="link" aria-disabled="true">Services</span><span role="link" aria-disabled="true">Business Growth Audit</span><span role="link" aria-disabled="true">About</span><span role="link" aria-disabled="true">Contact</span><span role="link" aria-disabled="true">Privacy</span><span role="link" aria-disabled="true">Terms</span></div></footer>
+</body>
+</html>
