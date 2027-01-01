@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="2400" height="1260" role="img" aria-label="TSLB icon and wordmark">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <g fill="#FFFFFF">
+    <!-- Use the site icon's original outline and placement. -->
+    <g transform="translate(427 87) scale(.4) translate(-194 -193)">
+      <path fill-rule="evenodd" d="M432 355 H716 V396 H757 V437 H792 V473 H822 V849 H431 V355 Z M473 396 H683 V436 H725 V474 H758 V512 H783 V808 H472 V396 Z"/>
+      <path d="M533 548 H715 V596 H533 Z M533 617 H715 V665 H533 Z M533 685 H715 V734 H533 Z"/>
+    </g>
+    <!-- Outlined wordmark. No external font, embedded bitmap or colour filter. -->
+    <g id="wordmark">
+      <path d="M334 404H455V417H401V476H388V417H334Z"/>
+      <path d="M471 404H566A21 21 0 0 1 566 446H482A8.5 8.5 0 0 0 482 463H584V476H482A21.5 21.5 0 0 1 482 433H566A8 8 0 0 0 566 417H471Z"/>
+      <path d="M605 404H618V452A11 11 0 0 0 629 463H718V476H629A24 24 0 0 1 605 452Z"/>
+      <path d="M738 404H845A21 21 0 0 1 859.697 440A21 21 0 0 1 845 476H738V463H845A8.5 8.5 0 0 0 845 446H738V433H845A8 8 0 0 0 845 417H738Z"/>
+    </g>
+  </g>
+</svg>
