@@ -5,7 +5,7 @@
 .page-section { margin-top: 80px; scroll-margin-top: 40px; }
 .section-title { font-size: 15px; line-height: 1.5; font-weight: 500; letter-spacing: -.2px; margin: 0 0 22px; }
 .section-subtitle { font-size: 14px; line-height: 1.6; margin: -12px 0 24px; }
-.product-list, .portfolio-list { display: grid; gap: 12px; }
+.product-list, .portfolio-list { display: grid; gap: 18px; }
 .product-card { border: 1px solid #ffffff28; border-radius: 14px; background: #ffffff0a; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: background .22s, border-color .22s; overflow: clip; }
 .product-card:hover, .product-card[open], .product-card:focus-within { background: #0a0a0a; border-color: #ffffff40; }
 .product-card summary { position: relative; display: grid; grid-template-columns: 62px minmax(0,1fr) 24px; align-items: center; gap: 20px; padding: 24px; cursor: pointer; list-style: none; min-height: 133px; }
@@ -24,11 +24,11 @@
 .text-link { display: inline-flex; gap: 7px; align-items: center; font-size: 12px; line-height: 1.6; text-decoration: underline; text-underline-offset: 4px; transition: opacity .2s; }
 .text-link:hover { opacity: .7; }
 .text-link:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.podcast-topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 15px; }
+.podcast-topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 22px; }
 .podcast-topline .section-title { margin: 0; }
 .podcast-counter { font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .spotify-frame { border: 0; border-radius: 12px; display: block; width: 100%; height: 152px; background: transparent; }
-.podcast-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; gap: 16px; }
+.podcast-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 16px; }
 .podcast-arrows { display: flex; gap: 8px; }
 .icon-button { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; border: 1px solid #ffffff26; color: inherit; background: #ffffff0c; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background .2s, border-color .2s; }
 .icon-button:hover, .icon-button:active { background: #0a0a0a; border-color: #ffffff60; }
@@ -118,7 +118,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .tslb-service-showcase__footer{margin-top:18px;gap:16px}
 
 .home-finish .page-section{margin-top:96px}
-@media(max-width:760px){.home-finish .hero-content h1{margin-bottom:28px}.home-finish .tslb-service-showcase{margin-bottom:31px}.home-finish .tslb-service-showcase__footer{margin-top:14px}.home-finish .tslb-service-showcase__cta{margin-top:18px}.home-finish .page-section{margin-top:76px}}
+@media(max-width:760px){.home-finish .hero-content h1{margin-bottom:28px}.home-finish .tslb-service-showcase{margin-bottom:31px}.home-finish .tslb-service-showcase__footer{margin-top:14px}.home-finish .tslb-service-showcase__cta{margin-top:18px}.home-finish .page-section{margin-top:clamp(88px,11svh,108px)}}
 
 /* The illustrated hero ends after its closing paragraph. */
 .home-finish .hero-layout{padding-bottom:48px}
@@ -149,7 +149,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .home-finish .hero-layout{padding-bottom:104px}
 
 
-@media(max-width:760px){.home-finish .hero-layout{padding-bottom:72px}}
+@media(max-width:760px){.home-finish .hero-layout{padding-bottom:clamp(88px,11svh,108px)}}
 
 /* Centre the sticky card on the opening content, independent of the sections below. */
 @media (min-width:761px) {
@@ -250,7 +250,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .subscribe-form input { flex:1; }
 .subscribe-form input:focus-visible { outline-offset:0; }
 .form-status:empty { display:none; }
-#shop .product-list { margin-top:28px; }
+#shop .product-list { margin-top:36px; }
 .store-unavailable { color:#9da3a5; cursor:default; font-size:12px; }
 .product-interior h3 { font-size:14px; font-weight:600; text-transform:none; letter-spacing:-.01em; }
 .folder-icon { display:block; width:100%; height:auto; overflow:visible; }
@@ -263,7 +263,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 .product-card:is(:hover,[open],:focus-within) .folder-front { opacity:0; }
 .product-card:is(:hover,[open],:focus-within) .folder-open { opacity:1; transform:none; }
 .podcast-intro { margin:-6px 0 22px; }
-.podcast-label { font-size:13px; margin-bottom:12px; }
+.podcast-label { font-size:13px; margin-bottom:18px; }
 .podcast-arrows[hidden] { display:none; }
 .client-logo { display:block; object-fit:contain; object-position:left center; margin:-4px 0 10px; }
 .portfolio-card .icon-button:disabled { pointer-events:none; opacity:.34; }
@@ -283,7 +283,7 @@ iframe.spotify-frame { border-radius: 12px !important; clip-path: inset(0 round 
 /* Give the divider the full width of the picture and controls. */
 body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wrap:pretty; }
 @media (min-width:1001px) {
-  .home-finish #shop { margin-top:max(96px,calc(113svh - 858px)); }
+  .home-finish #shop { margin-top:clamp(96px,11svh,128px); }
 }
 @media (max-width:760px) {
   body.home-finish .hero-layout { grid-template-columns:minmax(0,1fr); row-gap:0; }
@@ -292,7 +292,6 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
   body.home-finish .hero-layout .hero-content .hero-copy { max-width:560px; }
   .home-finish .hero-content h1,.home-finish .hero-content .tslb-service-showcase,.home-finish .hero-content .hero-copy { order:-1; }
   .home-finish .hero-content .tslb-service-showcase { padding-top:0; }
-  .home-finish .intro-panel { margin-top:clamp(58px,8svh,84px); }
   body.home-finish .site-header { flex-wrap:nowrap; align-items:center; padding-inline:20px; gap:8px; }
   .home-finish .site-header .wordmark { width:clamp(79px,27vw,125px); }
   .home-finish .site-header .site-nav { width:auto; flex-wrap:nowrap; gap:10px; }
@@ -322,8 +321,8 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 /* Let the three opening rows share spare height without clipping larger text.
    The card stays in the left column on desktop and follows those rows on phones. */
 .home-finish .hero-layout {
-  --opening-height:calc(100svh - 117px);
-  --hero-gap:clamp(12px,calc(10svh - 50px),46px);
+  --opening-height:calc(100vh - 105px);
+  --hero-gap:clamp(14px,calc(11svh - 52px),48px);
 }
 .home-finish .hero-content h1 {
   grid-area:1 / 1; align-self:center;
@@ -339,13 +338,16 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 }
 @media (max-width:760px) {
   .home-finish .hero-layout::before {
-    content:""; grid-area:1 / 1 / 4 / 2; min-height:var(--opening-height); pointer-events:none;
+    content:""; grid-area:1 / 1 / 4 / 2; pointer-events:none;
+    /* Reserve the current viewport, allowing for the header and a little extra space. */
+    min-height:var(--opening-height);
+    min-height:calc(100dvh - 105px);
   }
   .home-finish .hero-content h1 {
     font-size:clamp(20px,min(6.65vw,3.45svh),36px); line-height:1.2;
   }
   .home-finish .hero-content h1 .hero-context { white-space:normal; }
-  .home-finish .intro-panel { margin-top:clamp(12px,2svh,22px); }
+  .home-finish .intro-panel { margin-top:clamp(42px,6svh,68px); }
 }
 @media (min-width:761px) {
   .home-finish .hero-layout {
@@ -361,9 +363,10 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
     content:""; grid-area:1 / 1 / 4 / 2; pointer-events:none;
     min-height:calc(var(--opening-height) / var(--content-scale));
   }
+  /* Use the same left edge as Resources, even when the picture is narrower. */
   .home-finish .hero-content > :is(h1,.tslb-service-showcase,.hero-copy) {
     width:min(100%,calc(var(--photo-width) / var(--content-scale)));
-    max-width:none; margin-inline:auto;
+    max-width:none; margin-inline:0 auto;
   }
   .home-finish .hero-content h1 {
     font-size:clamp(21px,min(3.3vw,var(--photo-width) * .061 / var(--content-scale)),35px);
@@ -418,9 +421,9 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 .home-finish #work .section-subtitle {
   margin:0 0 12px; font:400 15px/1.65 Inter,Arial,sans-serif; text-wrap:pretty;
 }
-#work #work-title { margin-bottom:16px; }
+#work #work-title { margin-bottom:22px; }
 #work .portfolio-link {
-  margin-bottom:26px; font:500 15px/1.55 Inter,Arial,sans-serif; color:#fff;
+  margin-bottom:32px; font:500 15px/1.55 Inter,Arial,sans-serif; color:#fff;
 }
 #work .portfolio-link svg { margin-left:4px; }
 #work .portfolio-link::after { transform:scaleX(1); opacity:.6; }
@@ -430,9 +433,9 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 }
 
 
-.home-finish .page-section #shop-title { margin-bottom:16px; }
+.home-finish .page-section #shop-title { margin-bottom:22px; }
 .home-finish .page-section .resource-intro {
-  max-width:620px; margin-bottom:22px; font:400 15px/1.65 Inter,Arial,sans-serif;
+  max-width:620px; margin-bottom:28px; font:400 15px/1.65 Inter,Arial,sans-serif;
   color:var(--silver); text-wrap:pretty;
 }
 .resource-intro p { margin:0; }
