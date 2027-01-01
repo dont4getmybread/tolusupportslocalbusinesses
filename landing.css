@@ -391,7 +391,7 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 @media (min-width:1001px) {
   /* Keep the wordmark and card on one line and share the full right column. */
   .home-finish {
-    --card-inset:calc(clamp(44px,4.5vw,64px) + 32px);
+    --card-inset:calc(var(--left-track) - 350px - 16px);
     --left-track:484px; /* Existing 380px track and 104px gutter */
     --hero-reach:clamp(8px,calc(44vw - (var(--left-track) + var(--photo-width)) / 2),
                        min(448px,calc(116svh - 120px - var(--photo-width))));
