@@ -1,8 +1,7 @@
-# The old page URLs are handled by vercel.json. Only deploy the two current pages.
+# The old page URLs are handled by vercel.json. Only deploy the current pages.
 about.html
 audit.html
 contact.html
-privacy.html
 services.html
 store.html
 terms.html

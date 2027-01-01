@@ -42,11 +42,15 @@
     },
     {
       "source": "/privacy.html",
-      "destination": "/",
+      "destination": "/privacy",
       "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
     {
       "source": "/portfolio",
       "destination": "/portfolio.html"
