@@ -349,7 +349,7 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
     font-size:clamp(20px,min(6.65vw,3.45svh),36px); line-height:1.2;
   }
   .home-finish .hero-content h1 .hero-context { white-space:normal; }
-  .home-finish .intro-panel { margin-top:clamp(84px,12svh,132px); }
+  .home-finish .intro-panel { margin-top:0; }
 }
 @media (min-width:761px) {
   .home-finish {
