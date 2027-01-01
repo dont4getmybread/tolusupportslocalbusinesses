@@ -30,13 +30,14 @@ async function signupField() {
   return fieldName;
 }
 
-async function sendRecord({email, joined_at}) {
+async function sendRecord({email, joined_at, removal}) {
   const field = await signupField();
   const joined = Date.parse(joined_at);
   if (!Number.isFinite(joined) || !validEmail(email)) throw new Error('Invalid signup');
   const response = await fetch(form + 'formResponse?hl=en', {
     method:'POST', redirect:'error', signal:AbortSignal.timeout(5000),
-    body:new URLSearchParams({ [field]: recordPrefix + ' ' + joined + ' ' + email })
+    // An opt-out cancels this exact signup, including any late or duplicate deliveries.
+    body:new URLSearchParams({ [field]: recordPrefix + ' ' + joined + ' ' + email + (removal ? ' unsubscribe' : '') })
   });
   if (!response.ok || !/your response has been recorded|freebirdFormviewerViewResponseConfirmationMessage/i.test(await response.text())) {
     fieldName = undefined;
@@ -63,6 +64,7 @@ async function updateList(change) {
         db.exec('CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, joined_at TEXT NOT NULL)');
         // An existing subscriber without a delivery entry is queued for backfill.
         db.exec('CREATE TABLE IF NOT EXISTS sheet_delivery (email TEXT PRIMARY KEY, joined_at TEXT NOT NULL, retry_at INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)');
+        db.exec('CREATE TABLE IF NOT EXISTS pending_removals (email TEXT NOT NULL, joined_at TEXT NOT NULL, retry_at INTEGER NOT NULL, PRIMARY KEY (email, joined_at))');
         result = change(db);
       } finally {
         db.close();
@@ -88,19 +90,42 @@ async function updateList(change) {
 }
 
 const batchSize = 5;
+const leaseMs = 5 * 60 * 1000;
+
+// Remove membership and queue the matching Sheet event in the same conditional write.
+// A later signup has a different timestamp, so even delayed retries cannot cancel it.
+export async function leaveList(email) {
+  let target;
+  const rows = await updateList(db => {
+    const signup = db.prepare('SELECT joined_at FROM subscribers WHERE email=?').get(email);
+    if (!signup || (target && target !== signup.joined_at)) return { changed:false, rows:[] };
+    target = signup.joined_at;
+    db.prepare('DELETE FROM subscribers WHERE email=?').run(email);
+    db.prepare('DELETE FROM sheet_delivery WHERE email=?').run(email);
+    if (!production) return { changed:true, rows:[] };
+    db.prepare('INSERT INTO pending_removals VALUES (?, ?, ?)').run(email, target, Date.now() + leaseMs);
+    return { changed:true, rows:[{email, joined_at:target, removal:true}] };
+  });
+  // A failed delivery stays in the outbox for the existing scheduled worker.
+  try { await synchronise(rows); } catch { console.warn('Mailing list opt-out sync pending'); }
+}
+
 function saveAndClaim(db, email) {
   const inserted = email && db.prepare('INSERT OR IGNORE INTO subscribers (email, joined_at) VALUES (?, ?)').run(email, new Date().toISOString()).changes;
   if (!production) return { changed:!!inserted, rows:[] };
   const now = Date.now();
+  const removals = db.prepare('SELECT email, joined_at, 1 AS removal FROM pending_removals WHERE retry_at<=? ORDER BY retry_at LIMIT ?').all(now, batchSize);
+  const reserve = db.prepare('UPDATE pending_removals SET retry_at=? WHERE email=? AND joined_at=?');
+  for (const row of removals) reserve.run(now + leaseMs, row.email, row.joined_at);
   const rows = db.prepare(`
     SELECT s.email, s.joined_at FROM subscribers s
     LEFT JOIN sheet_delivery d ON d.email=s.email AND d.joined_at=s.joined_at
     WHERE d.email IS NULL OR (d.sent=0 AND d.retry_at<=?)
     ORDER BY (s.email=?) DESC, s.joined_at LIMIT ?
-  `).all(now, email || '', batchSize);
+  `).all(now, email || '', batchSize - removals.length);
   const claim = db.prepare('INSERT OR REPLACE INTO sheet_delivery (email, joined_at, retry_at, sent) VALUES (?, ?, ?, 0)');
-  for (const row of rows) claim.run(row.email, row.joined_at, now + 5 * 60 * 1000);
-  return { changed:!!inserted || rows.length > 0, rows };
+  for (const row of rows) claim.run(row.email, row.joined_at, now + leaseMs);
+  return { changed:!!inserted || rows.length > 0 || removals.length > 0, rows:[...removals, ...rows] };
 }
 
 async function synchronise(rows) {
@@ -112,7 +137,8 @@ async function synchronise(rows) {
   const sent = rows.filter((_,i) => results[i].status === 'fulfilled');
   if (sent.length) await updateList(db => {
     const mark = db.prepare('UPDATE sheet_delivery SET sent=1 WHERE email=? AND joined_at=?');
-    for (const row of sent) mark.run(row.email, row.joined_at);
+    const delivered = db.prepare('DELETE FROM pending_removals WHERE email=? AND joined_at=?');
+    for (const row of sent) (row.removal ? delivered : mark).run(row.email, row.joined_at);
     return { changed:true };
   });
   if (sent.length !== rows.length) throw new Error('Retry pending');
@@ -131,7 +157,7 @@ export async function syncPendingSignups() {
   throw new Error('Sync time budget reached');
 }
 
-function validEmail(email) {
+export function validEmail(email) {
   if (email.length > 254 || /[\s\x00-\x1f\x7f]/.test(email)) return false;
   const [name, host, extra] = email.split('@');
   return Boolean(name && name.length <= 64 && host && extra === undefined &&
@@ -141,7 +167,7 @@ function validEmail(email) {
 
 // Cap bursts per warm function without persisting IP addresses in the mailing list.
 const recent = new Map();
-function limited(ip) {
+export function limited(ip) {
   const minute = Math.floor(Date.now() / 60000);
   if (recent.size > 2048) recent.clear();
   const last = recent.get(ip);
