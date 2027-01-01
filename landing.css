@@ -323,7 +323,7 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
    The card stays in the left column on desktop and follows those rows on phones. */
 .home-finish .hero-layout {
   --opening-height:calc(100svh - 117px);
-  --hero-gap:clamp(16px,calc(10svh - 50px),46px);
+  --hero-gap:clamp(12px,calc(10svh - 50px),46px);
 }
 .home-finish .hero-content h1 {
   grid-area:1 / 1; align-self:center;
@@ -341,12 +341,15 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
   .home-finish .hero-layout::before {
     content:""; grid-area:1 / 1 / 4 / 2; min-height:var(--opening-height); pointer-events:none;
   }
-  .home-finish .hero-content h1 { font-size:clamp(24px,min(7.55vw,3.65svh),37px); }
+  .home-finish .hero-content h1 {
+    font-size:clamp(20px,min(6.65vw,3.45svh),36px); line-height:1.2;
+  }
+  .home-finish .hero-content h1 .hero-context { white-space:normal; }
   .home-finish .intro-panel { margin-top:clamp(12px,2svh,22px); }
 }
 @media (min-width:761px) {
   .home-finish .hero-layout {
-    --photo-width:clamp(344px,calc(82svh - 136px),616px);
+    --photo-width:clamp(302px,calc(82svh - 136px),616px);
     --hero-gap:clamp(12px,calc(6svh - 25px),36px);
     --opening-height:calc(100svh - 119px);
     --content-scale:1;
@@ -376,11 +379,11 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 @media (min-width:1001px) {
   .home-finish .hero-layout {
     --content-scale:.88;
-    --hero-gap:clamp(16px,calc(6svh - 19px),36px);
+    --hero-gap:clamp(12px,calc(6svh - 19px),36px);
     --opening-height:calc(100svh - var(--home-header-height) - 12px - clamp(8px,1.8vh,24px));
   }
   .home-finish .hero-content h1 {
-    font-size:clamp(25px,min(2.95vw,var(--photo-width) * .061 / var(--content-scale)),40px);
+    font-size:clamp(23px,min(2.95vw,var(--photo-width) * .061 / var(--content-scale)),40px);
   }
   /* Keep the narrower picture and the sticky card balanced across the page. */
   .home-finish .intro-panel {
