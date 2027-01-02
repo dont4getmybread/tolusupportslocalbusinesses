@@ -391,7 +391,8 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
 @media (min-width:1001px) {
   /* Keep the wordmark and card on one line and share the full right column. */
   .home-finish {
-    --card-inset:calc(-1 * var(--hero-reach));
+    --side-inset:clamp(20px,2vw,40px);
+    --edge-margin:calc(var(--side-inset) - var(--hero-reach));
     --left-track:484px; /* Existing 380px track and 104px gutter */
     --hero-reach:clamp(8px,calc(44vw - (var(--left-track) + var(--photo-width)) / 2),
                        min(448px,calc(116svh - 120px - var(--photo-width))));
@@ -400,8 +401,8 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
     max-width:calc(64px + var(--left-track) + var(--photo-width));
   }
   .home-finish .site-header > a:first-child,
-  .home-finish .hero-layout > .intro-panel { margin-inline-start:var(--card-inset); }
-  .home-finish .site-header .site-nav { margin-inline-end:calc(-1 * var(--hero-reach)); }
+  .home-finish .hero-layout > .intro-panel { margin-inline-start:var(--edge-margin); }
+  .home-finish .site-header .site-nav { margin-inline-end:var(--edge-margin); }
   .home-finish .hero-layout {
     --content-scale:.88;
     --hero-gap:clamp(12px,calc(6svh - 19px),36px);
@@ -412,6 +413,7 @@ body.home-finish .hero-layout .hero-content .hero-copy { max-width:none; text-wr
   }
   .home-finish .hero-layout > .hero-content {
     justify-self:start;
+    margin-inline-start:calc(-1 * var(--side-inset) / var(--content-scale));
     width:calc(100% + var(--hero-reach) / var(--content-scale));
   }
   .home-finish .hero-content .page-section .resource-intro { max-width:none; }
